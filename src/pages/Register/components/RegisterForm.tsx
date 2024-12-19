@@ -1,3 +1,4 @@
+import { Button } from '../../../components/Button';
 import { Input } from '../../../components/Input';
 
 const RegisterForm = () => {
@@ -17,6 +18,7 @@ const RegisterForm = () => {
           type='text'
           placeholder='must be 8 characters'
         />
+        <Button>Sign Up</Button>
       </div>
     </form>
   );

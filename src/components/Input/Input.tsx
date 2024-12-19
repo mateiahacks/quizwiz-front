@@ -12,7 +12,7 @@ export default function Input({ label, ...props }: Props) {
       <input
         {...props}
         className={cn(
-          'w-full h-[56px] px-4 border border-light-gray rounded-xl',
+          'w-full h-[58px] px-4 border border-light-gray rounded-xl',
           'text-md',
         )}
       />

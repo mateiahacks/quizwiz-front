@@ -5,6 +5,7 @@ export default {
     extend: {
       colors: {
         gray: '#344054',
+        purple: '#4B69FD',
         'light-gray': '#D0D5DD',
       },
     },
