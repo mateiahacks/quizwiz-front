@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        'sky-light': '#EAFAFE',
+        gray: '#344054',
+        'light-gray': '#D0D5DD',
       },
     },
   },

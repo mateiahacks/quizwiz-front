@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AuthLayout, DefaultLayout } from './components/Layout';
+import { RegisterPage } from './pages/Register';
 
 const router = createBrowserRouter([
   {
@@ -12,11 +13,11 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/register',
-        element: <div>helloo</div>,
+        element: <RegisterPage />,
       },
       {
         path: '/login',
-        element: <div>helloo</div>,
+        element: <div>hellssoo</div>,
       },
     ],
   },
