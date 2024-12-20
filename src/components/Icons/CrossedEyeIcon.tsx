@@ -15,8 +15,8 @@ const CrossedEyeIcon = ({ className, handleClick }: Props) => {
       onClick={handleClick}
     >
       <path
-        fill-rule='evenodd'
-        clip-rule='evenodd'
+        fillRule='evenodd'
+        clipRule='evenodd'
         d='M1.9781 0L0.878906 1.08126L15.0236 15L16.1228 13.9184L1.9781 0Z'
         fill='#98A2B3'
       />
@@ -25,8 +25,8 @@ const CrossedEyeIcon = ({ className, handleClick }: Props) => {
         fill='#98A2B3'
       />
       <path
-        fill-rule='evenodd'
-        clip-rule='evenodd'
+        fillRule='evenodd'
+        clipRule='evenodd'
         d='M6.01632 6.13802L6.81499 6.9236L9.88921 9.94862C9.47821 10.1756 9.00404 10.3048 8.4997 10.3048C6.92917 10.3048 5.6543 9.05036 5.6543 7.50496C5.6543 7.00869 5.78597 6.54245 6.01632 6.13802ZM8.44717 4.70578C8.46456 4.70543 8.48231 4.70508 8.4997 4.70508C10.0702 4.70508 11.3451 5.95991 11.3451 7.50496C11.3451 7.52242 11.3451 7.53954 11.3447 7.55665L8.44717 4.70578Z'
         fill='#98A2B3'
       />

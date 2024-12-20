@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/hooks';
 import { AUTH_PAGE_COVERS } from '@/helpers';
 
 export default function AuthLayout() {

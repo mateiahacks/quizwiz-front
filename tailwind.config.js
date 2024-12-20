@@ -7,6 +7,7 @@ export default {
         gray: '#344054',
         purple: '#4B69FD',
         'light-gray': '#D0D5DD',
+        'medium-gray': '#98A2B3',
       },
     },
   },
