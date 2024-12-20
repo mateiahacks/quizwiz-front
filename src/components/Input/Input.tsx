@@ -1,5 +1,5 @@
 import { HTMLProps } from 'react';
-import { cn } from '../../helpers';
+import { cn } from '@/helpers';
 
 type Props = {
   label: string;

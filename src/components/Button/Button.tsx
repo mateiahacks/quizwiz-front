@@ -1,6 +1,6 @@
 import { cva, VariantProps } from 'class-variance-authority';
 import { ButtonHTMLAttributes, ReactNode } from 'react';
-import { cn } from '../../helpers';
+import { cn } from '@/helpers';
 
 const buttonVariants = cva(
   'w-full flex items-center justify-center rounded-lg',
