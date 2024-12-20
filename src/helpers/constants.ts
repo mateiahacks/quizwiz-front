@@ -1,0 +1,11 @@
+export const AUTH_PAGE_COVERS: { [key: string]: string } = {
+  '/login': '/assets/login-cover.png',
+  '/register': '/assets/register-cover.png',
+  '/forgot_password': '/assets/forgot-password-cover.png',
+};
+
+export const AUTH_ERROR_MESSAGES = {
+  MIN_SYMBOLS: (name: string) => `${name} must be at least 3 characters long`,
+  EMAIL: 'Email must be in correct format',
+  PASSWORD_CONFIRM: "Passwords don't match",
+};
