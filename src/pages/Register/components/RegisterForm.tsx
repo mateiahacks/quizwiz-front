@@ -10,12 +10,14 @@ const RegisterForm = () => {
         <Input label='Email' type='email' placeholder='Example@gmail.com' />
         <Input
           label='Create a password'
-          type='text'
+          type='password'
+          isPassword={true}
           placeholder='must be 8 characters'
         />
         <Input
           label='Confirm password'
-          type='text'
+          type='password'
+          isPassword={true}
           placeholder='must be 8 characters'
         />
         <Button>Sign Up</Button>

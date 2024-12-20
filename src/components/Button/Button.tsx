@@ -3,12 +3,12 @@ import { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/helpers';
 
 const buttonVariants = cva(
-  'w-full flex items-center justify-center rounded-lg',
+  'w-full flex items-center justify-center rounded-lg text-white',
   {
     variants: {
       variant: {
-        black: 'bg-black text-white',
-        purple: 'text-purple',
+        black: 'bg-black',
+        purple: 'bg-purple',
       },
       size: { sm: 'h-12', lg: 'h-16 font-bold' },
     },
