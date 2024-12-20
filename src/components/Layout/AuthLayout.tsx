@@ -7,14 +7,14 @@ export default function AuthLayout() {
 
   return (
     <main className='w-full h-screen flex'>
-      <div className='w-[45%]'>
+      <div className='hidden w-[45%] md:block'>
         <img
           src={AUTH_PAGE_COVERS[currentPath]}
           alt='register cover image'
           className='w-full h-full object-cover object-center'
         />
       </div>
-      <section className='w-[55%] h-full'>
+      <section className='w-full md:w-[55%] h-full'>
         <Outlet />
       </section>
     </main>
