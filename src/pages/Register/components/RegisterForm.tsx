@@ -4,18 +4,26 @@ import { RadioButton } from '@/components/RadioButton';
 import { FormProvider, SubmitHandler } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import useRegisterForm from './useRegisterForm';
+import { RegisterFormFields } from '@/types';
 
 const RegisterForm = () => {
-  const { methods, privacyChecked, togglePrivacyChecked } = useRegisterForm();
+  const { mutationMethods, formMethods, privacyChecked, togglePrivacyChecked } =
+    useRegisterForm();
 
-  const { handleSubmit } = methods;
+  const { handleSubmit } = formMethods;
+  const { mutate: registerUser } = mutationMethods;
 
-  const onSubmit: SubmitHandler<FormFields> = (data: FormFields) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<RegisterFormFields> = async (
+    data: RegisterFormFields,
+  ) => {
+    if (!privacyChecked) {
+      return;
+    }
+    registerUser(data);
   };
 
   return (
-    <FormProvider {...methods}>
+    <FormProvider {...formMethods}>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className='md:w-1/2 flex flex-col gap-8 my-auto mx-auto md:mx-32'
@@ -50,7 +58,7 @@ const RegisterForm = () => {
             placeholder='must be 8 characters'
           />
           <Input
-            name='password_confirm'
+            name='password_confirmation'
             label='Confirm password'
             type='password'
             isPassword={true}

@@ -10,11 +10,14 @@ export const RegisterValidation = z
     password: z
       .string()
       .min(3, { message: AUTH_ERROR_MESSAGES.MIN_SYMBOLS('Password') }),
-    password_confirm: z
+    password_confirmation: z
       .string()
       .min(3, { message: AUTH_ERROR_MESSAGES.MIN_SYMBOLS('Password') }),
   })
-  .refine(({ password, password_confirm }) => password === password_confirm, {
-    message: AUTH_ERROR_MESSAGES.PASSWORD_CONFIRM,
-    path: ['password_confirm'],
-  });
+  .refine(
+    ({ password, password_confirmation }) => password === password_confirmation,
+    {
+      message: AUTH_ERROR_MESSAGES.PASSWORD_CONFIRM,
+      path: ['password_confirmation'],
+    },
+  );
