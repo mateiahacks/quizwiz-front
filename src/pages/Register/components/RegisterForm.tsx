@@ -5,13 +5,14 @@ import { FormProvider, SubmitHandler } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import useRegisterForm from './useRegisterForm';
 import { RegisterFormFields } from '@/types';
+import { Loader } from '@/components/Loader';
 
 const RegisterForm = () => {
   const { mutationMethods, formMethods, privacyChecked, togglePrivacyChecked } =
     useRegisterForm();
 
   const { handleSubmit } = formMethods;
-  const { mutate: registerUser } = mutationMethods;
+  const { mutate: registerUser, isLoading } = mutationMethods;
 
   const onSubmit: SubmitHandler<RegisterFormFields> = async (
     data: RegisterFormFields,
@@ -71,7 +72,7 @@ const RegisterForm = () => {
           />
         </div>
         <Button className='mt-3' type='submit'>
-          Sign Up
+          {isLoading ? <Loader /> : 'Sign Up'}
         </Button>
         <p className='hidden text-gray pt-5 md:block'>
           Already have an account?{' '}

@@ -6,12 +6,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
-import { useNavigate } from 'react-router-dom';
+import { toastSuccess } from '@/helpers';
 
 export default function useRegisterForm() {
   const [privacyChecked, togglePrivacyChecked] = useToggle(false);
-
-  const navigate = useNavigate();
 
   const formMethods = useForm<RegisterFormFields>({
     resolver: zodResolver(RegisterValidation),
@@ -19,13 +17,17 @@ export default function useRegisterForm() {
     reValidateMode: 'onChange',
   });
 
-  const { setError } = formMethods;
+  const { setError, reset } = formMethods;
 
   const mutationMethods = useMutation({
     mutationFn: (data: RegisterFormFields) => register(data),
     onSuccess: (res) => {
       console.log(res);
-      navigate('/');
+      reset();
+      toastSuccess(
+        'Sent Successfully!',
+        'verification link is sent to your email',
+      );
     },
     onError: (error: AxiosError<{ errors: Record<string, string> }>) => {
       if (!error.response?.data?.errors) {
