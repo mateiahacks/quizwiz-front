@@ -1,11 +1,11 @@
-import { Button } from '@/components/Button';
-import { Input } from '@/components/Input';
-import { RadioButton } from '@/components/RadioButton';
+import { Button } from '@/components';
+import { Input } from '@/components';
+import { RadioButton } from '@/components';
 import { FormProvider, SubmitHandler } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import useRegisterForm from './useRegisterForm';
 import { RegisterFormFields } from '@/types';
-import { Loader } from '@/components/Loader';
+import { Loader } from '@/components';
 
 const RegisterForm = () => {
   const { mutationMethods, formMethods, privacyChecked, togglePrivacyChecked } =
