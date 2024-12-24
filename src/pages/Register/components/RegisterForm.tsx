@@ -27,9 +27,9 @@ const RegisterForm = () => {
     <FormProvider {...formMethods}>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className='md:w-1/2 flex flex-col gap-8 my-auto mx-auto md:mx-32'
+        className='md:w-1/2 flex flex-col gap-6 my-auto mx-auto md:mx-32'
       >
-        <h1 className='text-4xl font-extrabold m-auto md:m-0'>
+        <h1 className='text-3xl font-extrabold m-auto md:m-0'>
           Create account
         </h1>
         <p className='block text-gray pt-5 md:hidden m-auto'>

@@ -8,7 +8,7 @@ type Props = {
 export default function RenderEyeIcon({ type, handleClick }: Props) {
   return type === 'password' ? (
     <EyeIcon
-      className='absolute right-4 top-[50px] cursor-pointer'
+      className='absolute right-4 top-[45px] cursor-pointer'
       handleClick={handleClick}
     />
   ) : (
