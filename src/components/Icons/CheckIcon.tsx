@@ -1,0 +1,19 @@
+type Props = {
+  color?: string;
+};
+
+const CheckIcon = ({ color = 'white' }: Props) => {
+  return (
+    <svg
+      width='12'
+      height='9'
+      viewBox='0 0 12 9'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path d='M1.5 3.5L5 7L10.5 1.5' stroke={color} strokeWidth='1.5' />
+    </svg>
+  );
+};
+
+export default CheckIcon;
