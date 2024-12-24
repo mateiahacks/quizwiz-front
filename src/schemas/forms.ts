@@ -21,3 +21,10 @@ export const RegisterValidation = z
       path: ['password_confirmation'],
     },
   );
+
+export const LoginValidation = z.object({
+  email: z.string().email({ message: AUTH_ERROR_MESSAGES.EMAIL }),
+  password: z
+    .string()
+    .min(3, { message: AUTH_ERROR_MESSAGES.MIN_SYMBOLS('Password') }),
+});

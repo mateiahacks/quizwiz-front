@@ -20,7 +20,7 @@ const RadioButton = ({ label, isChecked, toggleChecked }: Props) => {
       >
         <CheckIcon />
       </div>
-      <p className='text-gray'>{label}</p>
+      <p className='text-gray text-xs md:text-[15px]'>{label}</p>
     </div>
   );
 };
