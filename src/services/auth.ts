@@ -14,3 +14,7 @@ export const register = async (
 
   return await axios.post('/api/register', data);
 };
+
+export const verifyEmail = async (url: string): Promise<AxiosResponse> => {
+  return await axios.get(url);
+};

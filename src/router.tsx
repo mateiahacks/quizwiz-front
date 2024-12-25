@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AuthLayout, DefaultLayout } from './components';
-import { RegisterPage, LoginPage } from './pages';
+import { RegisterPage, LoginPage, VeriftPage } from './pages';
 
 const router = createBrowserRouter([
   {
@@ -20,6 +20,10 @@ const router = createBrowserRouter([
         element: <LoginPage />,
       },
     ],
+  },
+  {
+    path: '/verify',
+    element: <VeriftPage />,
   },
 ]);
 

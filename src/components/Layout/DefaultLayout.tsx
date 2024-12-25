@@ -1,9 +1,10 @@
 import { Outlet } from 'react-router-dom';
+import Header from './Header';
 
 function DefaultLayout() {
   return (
     <main>
-      <h1>Default Layout</h1>
+      <Header />
       <Outlet />
     </main>
   );
