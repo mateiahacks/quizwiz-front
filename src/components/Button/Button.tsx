@@ -9,8 +9,9 @@ const buttonVariants = cva(
       variant: {
         black: 'bg-black',
         purple: 'bg-purple',
+        light: 'bg-[#F6F6F7] text-purple',
       },
-      size: { sm: 'h-12', lg: 'h-16 font-bold' },
+      size: { sm: 'h-10 text-sm font-bold rounded-md', lg: 'h-16 font-bold' },
     },
     defaultVariants: {
       variant: 'black',

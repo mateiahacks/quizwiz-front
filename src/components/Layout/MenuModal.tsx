@@ -1,0 +1,41 @@
+import Modal from 'react-modal';
+import CloseIcon from '../Icons/CloseIcon';
+import { Button } from '@/components/Button';
+
+type Props = {
+  isOpen: boolean;
+  toggleIsOpen: () => void;
+};
+
+const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
+  return (
+    <div className='px-7 pb-7 pt-2 w-[70%] flex flex-col gap-4 bg-white z-10'>
+      <div className='flex items-center justify-between w-full border-b border-light-gray py-5'>
+        <img src='/assets/logo.png' alt='quizwiz logo' />
+        <CloseIcon onClick={toggleIsOpen} className='cursor-pointer' />
+      </div>
+      <div className='mb-3 py-3 border-b border-light-gray'>
+        <p className='font-bold cursor-pointer'>Quizzes</p>
+      </div>
+      <Button size='sm'>Sign up</Button>
+      <Button size='sm' variant='light'>
+        Log in
+      </Button>
+    </div>
+  );
+};
+
+const MenuModal = ({ isOpen, toggleIsOpen }: Props) => {
+  return (
+    <Modal
+      isOpen={isOpen}
+      overlayClassName='modal-overlay block md:hidden'
+      ariaHideApp={false}
+      contentElement={() => <Content toggleIsOpen={toggleIsOpen} />}
+      shouldCloseOnOverlayClick={false}
+      onRequestClose={toggleIsOpen}
+    />
+  );
+};
+
+export default MenuModal;
