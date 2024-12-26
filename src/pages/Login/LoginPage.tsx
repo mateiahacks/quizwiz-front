@@ -1,4 +1,4 @@
-import { DefaultLayout } from '@/components';
+import { DefaultLayout, MobileFormLayout } from '@/components';
 import { LoginForm } from './components';
 import { useNavigate } from 'react-router-dom';
 
@@ -13,14 +13,9 @@ function LoginPage() {
           <img src='/assets/logo-big.png' alt='logo-big' className='m-auto' />
         </DefaultLayout>
       </div>
-      <div className='absolute md:relative md:flex md:flex-col md:bg-inherit md:h-full bottom-0 p-10 w-full h-[85%] z-10 rounded-t-3xl bg-white'>
-        <img
-          src='/assets/drag-line.svg'
-          alt='drag-line'
-          className='mx-auto -mt-5 mb-10'
-        />
+      <MobileFormLayout>
         <LoginForm />
-      </div>
+      </MobileFormLayout>
     </div>
   );
 }
