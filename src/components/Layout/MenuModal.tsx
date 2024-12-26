@@ -13,8 +13,15 @@ type Props = {
 const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
   const { user, clearUser } = useContext(AuthContext);
 
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+  };
+
   return (
-    <div className='px-7 pb-7 pt-2 w-[70%] flex flex-col gap-4 bg-white z-10'>
+    <div
+      className='absolute px-7 pb-7 pt-2 w-[70%] flex flex-col gap-4 bg-white'
+      onClick={handleClick}
+    >
       <div className='flex items-center justify-between w-full border-b border-light-gray py-5'>
         <img src='/assets/logo.png' alt='quizwiz logo' />
         <CloseIcon onClick={toggleIsOpen} className='cursor-pointer' />
@@ -64,8 +71,9 @@ const MenuModal = ({ isOpen, toggleIsOpen }: Props) => {
       isOpen={isOpen}
       overlayClassName='modal-overlay block md:hidden'
       ariaHideApp={false}
+      className={'none'}
       contentElement={() => <Content toggleIsOpen={toggleIsOpen} />}
-      shouldCloseOnOverlayClick={false}
+      shouldCloseOnOverlayClick={true}
       onRequestClose={toggleIsOpen}
     />
   );

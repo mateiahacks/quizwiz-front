@@ -1,16 +1,13 @@
-import { useToggle } from '@/hooks';
 import { MenuIcon } from '../Icons';
 import MenuModal from './MenuModal';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/Button';
-import { useContext } from 'react';
-import { AuthContext } from '@/contexts';
+import useHeaderState from '@/hooks/useHeaderState';
+import ProfileModal from './ProfileModal';
 
 function Header() {
-  const [showMenu, toggleShowMenu] = useToggle(false);
-  const { user } = useContext(AuthContext);
-
-  console.log(user);
+  const { showMenu, toggleShowMenu, showProfile, toggleShowProfile, user } =
+    useHeaderState();
 
   return (
     <div className='w-full flex items-center justify-between bg-white border-b border-[#F2F4F7] h-20 px-5 md:px-20'>
@@ -45,6 +42,7 @@ function Header() {
           src='/assets/avatar.png'
           alt='avatar'
           className='w-10 h-10 object-cover object-center rounded-full cursor-pointer hidden md:block'
+          onClick={toggleShowProfile}
         />
       )}
       <MenuIcon
@@ -52,6 +50,7 @@ function Header() {
         onClick={toggleShowMenu}
       />
       <MenuModal isOpen={showMenu} toggleIsOpen={toggleShowMenu} />
+      <ProfileModal isOpen={showProfile} toggleIsOpen={toggleShowProfile} />
     </div>
   );
 }
