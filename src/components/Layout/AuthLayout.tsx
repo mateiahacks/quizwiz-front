@@ -23,7 +23,7 @@ export default function AuthLayout() {
       <section className='relative w-full md:w-[55%] h-full'>
         <div
           onClick={navigateBack}
-          className='absolute top-8 left-16 flex items-center gap-4 text-[#667085] text-md cursor-pointer'
+          className='absolute top-8 left-16 items-center gap-4 text-[#667085] text-md cursor-pointer hidden md:flex'
         >
           <ArrowIcon className='-mr-1' />
           <p>Back</p>

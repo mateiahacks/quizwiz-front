@@ -1,6 +1,7 @@
 import Modal from 'react-modal';
 import CloseIcon from '../Icons/CloseIcon';
 import { Button } from '@/components/Button';
+import { Link } from 'react-router-dom';
 
 type Props = {
   isOpen: boolean;
@@ -17,10 +18,14 @@ const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
       <div className='mb-3 py-3 border-b border-light-gray'>
         <p className='font-bold cursor-pointer'>Quizzes</p>
       </div>
-      <Button size='sm'>Sign up</Button>
-      <Button size='sm' variant='light'>
-        Log in
-      </Button>
+      <Link to={'/register'}>
+        <Button size='sm'>Sign up</Button>
+      </Link>
+      <Link to={'/login'}>
+        <Button size='sm' variant='light'>
+          Log in
+        </Button>
+      </Link>
     </div>
   );
 };
