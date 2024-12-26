@@ -1,10 +1,16 @@
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
+import { ReactNode } from 'react';
 
-function DefaultLayout() {
+type Props = {
+  children?: ReactNode;
+};
+
+function DefaultLayout({ children }: Props) {
   return (
-    <main>
+    <main className='h-screen'>
       <Header />
+      {children}
       <Outlet />
     </main>
   );
