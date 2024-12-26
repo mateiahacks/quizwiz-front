@@ -8,7 +8,7 @@ type Props = {
 
 function DefaultLayout({ children }: Props) {
   return (
-    <main className='h-screen'>
+    <main className='w-full flex flex-col'>
       <Header />
       {children}
       <Outlet />

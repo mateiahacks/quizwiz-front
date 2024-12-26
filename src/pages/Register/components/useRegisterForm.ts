@@ -7,9 +7,12 @@ import { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
 import { toastSuccess } from '@/helpers';
+import { useContext } from 'react';
+import { AuthContext } from '@/contexts';
 
 export default function useRegisterForm() {
   const [privacyChecked, togglePrivacyChecked] = useToggle(false);
+  const { storeUser, clearUser } = useContext(AuthContext);
 
   const formMethods = useForm<RegisterFormFields>({
     resolver: zodResolver(RegisterValidation),
@@ -28,6 +31,7 @@ export default function useRegisterForm() {
         'Sent Successfully!',
         'verification link is sent to your email',
       );
+      storeUser(res.data);
     },
     onError: (error: AxiosError<{ errors: Record<string, string> }>) => {
       if (!error.response?.data?.errors) {
@@ -37,6 +41,7 @@ export default function useRegisterForm() {
       Object.entries(errors).forEach(([key, message]) =>
         setError(key, { type: 'manual', message }),
       );
+      clearUser();
     },
   });
 
