@@ -29,6 +29,10 @@ export const logout = async () => {
   return await axios.post('/api/logout');
 };
 
+export const getUser = async () => {
+  return await axios.get('/api/user');
+};
+
 export const verifyEmail = async (url: string): Promise<AxiosResponse> => {
   return await axios.get(url);
 };
