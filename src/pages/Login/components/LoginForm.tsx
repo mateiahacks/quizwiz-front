@@ -1,16 +1,19 @@
-import { Button, Input, RadioButton } from '@/components';
+import { Button, Input, Loader, RadioButton } from '@/components';
 import { Link } from 'react-router-dom';
 import useLoginForm from './useLoginForm';
 import { FormProvider } from 'react-hook-form';
 import { LoginFormFields } from '@/types';
 
 const LoginForm = () => {
-  const { formMethods, remember, toggleRemember } = useLoginForm();
+  const { mutationMethods, formMethods, remember, toggleRemember } =
+    useLoginForm();
 
   const { handleSubmit } = formMethods;
+  const { mutate: login, isLoading } = mutationMethods;
 
   const onSubmit = (data: LoginFormFields) => {
     console.log(data);
+    login({ ...data, remember });
   };
 
   return (
@@ -57,7 +60,7 @@ const LoginForm = () => {
           </div>
         </div>
         <Button className='mt-3' type='submit'>
-          {'Log in'}
+          {isLoading ? <Loader /> : 'Log in'}
         </Button>
         <p className='hidden text-gray pt-5 md:block'>
           Don't have an account?{' '}
