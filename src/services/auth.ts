@@ -23,6 +23,12 @@ export const login = async (
   return await axios.post('/api/login', data);
 };
 
+export const logout = async () => {
+  await initializeCsrf();
+
+  return await axios.post('/api/logout');
+};
+
 export const verifyEmail = async (url: string): Promise<AxiosResponse> => {
   return await axios.get(url);
 };

@@ -3,15 +3,20 @@ import { useContext } from 'react';
 import Modal from 'react-modal';
 
 type Props = {
-  isOpen: boolean;
+  isOpen?: boolean;
   toggleIsOpen: () => void;
 };
 
-const Content = () => {
-  const { user } = useContext(AuthContext);
+const Content = ({ toggleIsOpen }: Props) => {
+  const { user, logout } = useContext(AuthContext);
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
+  };
+
+  const _logout = () => {
+    logout();
+    toggleIsOpen();
   };
 
   return (
@@ -33,6 +38,7 @@ const Content = () => {
           src='/assets/logout-icon.svg'
           alt='logout'
           className='cursor-pointer'
+          onClick={_logout}
         />
       </div>
     </div>
@@ -42,12 +48,12 @@ const Content = () => {
 const ProfileModal = ({ isOpen, toggleIsOpen }: Props) => {
   return (
     <Modal
-      isOpen={isOpen}
+      isOpen={isOpen ?? false}
       overlayClassName='fixed w-full h-screen'
       className={'none'}
       ariaHideApp={false}
       shouldCloseOnOverlayClick={true}
-      contentElement={() => <Content />}
+      contentElement={() => <Content toggleIsOpen={toggleIsOpen} />}
       onRequestClose={toggleIsOpen}
     />
   );

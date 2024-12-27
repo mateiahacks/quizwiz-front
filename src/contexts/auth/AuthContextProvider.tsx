@@ -1,9 +1,17 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { User } from '@/types';
 import { AuthContext } from './AuthContext';
+import { useMutation } from 'react-query';
+import { logout } from '@/services/auth';
 
 const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const { mutate: mutateLogout } = useMutation({
+    mutationFn: () => logout(),
+    onSuccess: () => {
+      clearUser();
+    },
+  });
 
   const storeUser = (data: User) => {
     setUser(data);
@@ -15,6 +23,10 @@ const AuthContextProvider = ({ children }: { children: ReactNode }) => {
     setUser(null);
   };
 
+  const logoutUser = () => {
+    mutateLogout();
+  };
+
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
     if (storedUser) {
@@ -23,7 +35,9 @@ const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, storeUser, clearUser }}>
+    <AuthContext.Provider
+      value={{ user, storeUser, clearUser, logout: logoutUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

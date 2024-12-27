@@ -9,13 +9,13 @@ import { AuthContextProvider } from './contexts';
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById('root')!).render(
-  <AuthContextProvider>
-    <QueryClientProvider client={queryClient}>
+  <QueryClientProvider client={queryClient}>
+    <AuthContextProvider>
       <RouterProvider router={router} />
       <ToastContainer
         closeButton={false}
         toastClassName={'bg-[#242C32] text-white'}
       />
-    </QueryClientProvider>
-  </AuthContextProvider>,
+    </AuthContextProvider>
+  </QueryClientProvider>,
 );

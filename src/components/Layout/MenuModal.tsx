@@ -11,7 +11,7 @@ type Props = {
 };
 
 const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
-  const { user, clearUser } = useContext(AuthContext);
+  const { user, logout } = useContext(AuthContext);
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -56,7 +56,7 @@ const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
               <p className='text-gray text-sm'>{user.email}</p>
             </div>
           </div>
-          <Button size='sm' variant='light' onClick={clearUser}>
+          <Button size='sm' variant='light' onClick={logout}>
             Log out
           </Button>
         </>
