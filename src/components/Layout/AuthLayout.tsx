@@ -1,10 +1,10 @@
 import { Outlet } from 'react-router-dom';
 import { useAuth } from '@/hooks';
 import { AUTH_PAGE_COVERS } from '@/helpers';
-import { ArrowIcon } from '../Icons';
+import { BackLink } from '../Button';
 
 export default function AuthLayout() {
-  const { currentPath, navigateBack } = useAuth();
+  const { currentPath } = useAuth();
 
   return (
     <main className='w-full h-screen flex'>
@@ -21,13 +21,7 @@ export default function AuthLayout() {
         />
       </div>
       <section className='relative w-full md:w-[55%] h-full'>
-        <div
-          onClick={navigateBack}
-          className='z-50 absolute top-8 left-16 items-center gap-4 text-[#667085] text-md cursor-pointer hidden md:flex'
-        >
-          <ArrowIcon className='-mr-1' />
-          <p>Back</p>
-        </div>
+        <BackLink />
         <Outlet />
       </section>
     </main>

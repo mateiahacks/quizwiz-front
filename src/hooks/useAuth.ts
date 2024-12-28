@@ -7,10 +7,6 @@ const useAuth = () => {
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
 
-  const navigateBack = () => {
-    navigate(-1);
-  };
-
   useEffect(() => {
     if (user) {
       navigate('/');
@@ -19,7 +15,6 @@ const useAuth = () => {
 
   return {
     currentPath: location.pathname,
-    navigateBack,
   };
 };
 
