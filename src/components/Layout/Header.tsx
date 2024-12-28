@@ -2,8 +2,8 @@ import { MenuIcon } from '../Icons';
 import MenuModal from './MenuModal';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/Button';
-import useHeaderState from '@/hooks/useHeaderState';
-import ProfileModal from './ProfileModal';
+import { useHeaderState } from '@/hooks';
+import ProfilePopup from './ProfilePopup';
 
 function Header() {
   const { showMenu, toggleShowMenu, showProfile, toggleShowProfile, user } =
@@ -50,7 +50,9 @@ function Header() {
         onClick={toggleShowMenu}
       />
       <MenuModal isOpen={showMenu} toggleIsOpen={toggleShowMenu} />
-      <ProfileModal isOpen={showProfile} toggleIsOpen={toggleShowProfile} />
+      {showProfile && (
+        <ProfilePopup isOpen={showProfile} toggleIsOpen={toggleShowProfile} />
+      )}
     </div>
   );
 }

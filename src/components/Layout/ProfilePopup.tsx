@@ -1,14 +1,16 @@
 import { AuthContext } from '@/contexts';
-import { useContext } from 'react';
-import Modal from 'react-modal';
+import { useClickAway } from '@/hooks';
+import { useContext, useRef } from 'react';
 
 type Props = {
   isOpen?: boolean;
   toggleIsOpen: () => void;
 };
 
-const Content = ({ toggleIsOpen }: Props) => {
+const ProfilePopup = ({ toggleIsOpen }: Props) => {
   const { user, logout } = useContext(AuthContext);
+  const ref = useRef(null);
+  useClickAway(ref, toggleIsOpen);
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -21,8 +23,9 @@ const Content = ({ toggleIsOpen }: Props) => {
 
   return (
     <div
-      className='z-20 px-5 py-7 bg-white w-fit absolute right-10 -top-16 rounded-md shadow-md space-y-4'
+      className='z-20 px-5 py-7 bg-white w-fit absolute right-10 top-5 rounded-md shadow-md space-y-4'
       onClick={handleClick}
+      ref={ref}
     >
       <img
         src='/assets/avatar.png'
@@ -45,18 +48,4 @@ const Content = ({ toggleIsOpen }: Props) => {
   );
 };
 
-const ProfileModal = ({ isOpen, toggleIsOpen }: Props) => {
-  return (
-    <Modal
-      isOpen={isOpen ?? false}
-      overlayClassName='fixed w-full h-screen'
-      className={'none'}
-      ariaHideApp={false}
-      shouldCloseOnOverlayClick={true}
-      contentElement={() => <Content toggleIsOpen={toggleIsOpen} />}
-      onRequestClose={toggleIsOpen}
-    />
-  );
-};
-
-export default ProfileModal;
+export default ProfilePopup;
