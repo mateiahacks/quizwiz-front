@@ -1,8 +1,14 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AuthLayout, DefaultLayout } from './components';
-import { RegisterPage, LoginPage, VeriftPage, LandingPage } from './pages';
+import {
+  RegisterPage,
+  LoginPage,
+  VeriftPage,
+  LandingPage,
+  ForgotPassword,
+} from './pages';
 import App from './App';
-import Page500 from './pages/Error/Page500';
+import { Page500 } from './pages';
 
 const router = createBrowserRouter([
   {
@@ -34,6 +40,10 @@ const router = createBrowserRouter([
           {
             path: '/login',
             element: <LoginPage />,
+          },
+          {
+            path: '/forgot-password',
+            element: <ForgotPassword />,
           },
         ],
       },
