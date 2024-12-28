@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AuthLayout, DefaultLayout } from './components';
-import { RegisterPage, LoginPage, VeriftPage } from './pages';
+import { RegisterPage, LoginPage, VeriftPage, LandingPage } from './pages';
 import App from './App';
 import Page500 from './pages/Error/Page500';
 
@@ -13,6 +13,10 @@ const router = createBrowserRouter([
         path: '/',
         element: <DefaultLayout />,
         children: [
+          {
+            path: '/',
+            element: <LandingPage />,
+          },
           {
             path: '/500',
             element: <Page500 />,
