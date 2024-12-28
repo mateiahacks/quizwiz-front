@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import { ReactNode } from 'react';
+import Footer from './Footer';
 
 type Props = {
   children?: ReactNode;
@@ -12,6 +13,7 @@ function DefaultLayout({ children }: Props) {
       <Header />
       {children}
       <Outlet />
+      <Footer />
     </main>
   );
 }
