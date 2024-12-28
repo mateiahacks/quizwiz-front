@@ -1,29 +1,43 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AuthLayout, DefaultLayout } from './components';
 import { RegisterPage, LoginPage, VeriftPage } from './pages';
+import App from './App';
+import Page500 from './pages/Error/Page500';
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <DefaultLayout />,
-  },
-  {
-    path: '/',
-    element: <AuthLayout />,
+    element: <App />,
     children: [
       {
-        path: '/register',
-        element: <RegisterPage />,
+        path: '/',
+        element: <DefaultLayout />,
+        children: [
+          {
+            path: '/500',
+            element: <Page500 />,
+          },
+        ],
       },
       {
-        path: '/login',
-        element: <LoginPage />,
+        path: '/',
+        element: <AuthLayout />,
+        children: [
+          {
+            path: '/register',
+            element: <RegisterPage />,
+          },
+          {
+            path: '/login',
+            element: <LoginPage />,
+          },
+        ],
+      },
+      {
+        path: '/verify',
+        element: <VeriftPage />,
       },
     ],
-  },
-  {
-    path: '/verify',
-    element: <VeriftPage />,
   },
 ]);
 

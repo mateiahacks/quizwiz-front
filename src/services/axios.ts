@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL,
@@ -10,7 +10,10 @@ instance.interceptors.response.use(
   (response) => {
     return response;
   },
-  (error) => {
+  (error: AxiosError) => {
+    if (error.code === 'ERR_NETWORK' || error.status === 500) {
+      window.location.href = '/500';
+    }
     const { response } = error;
     console.log(response);
     throw error;
