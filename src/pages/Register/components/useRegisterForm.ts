@@ -12,7 +12,7 @@ import { AuthContext } from '@/contexts';
 
 export default function useRegisterForm() {
   const [privacyChecked, togglePrivacyChecked] = useToggle(false);
-  const { storeUser, clearUser } = useContext(AuthContext);
+  const { storeUser } = useContext(AuthContext);
 
   const formMethods = useForm<RegisterFormFields>({
     resolver: zodResolver(RegisterValidation),
@@ -41,7 +41,6 @@ export default function useRegisterForm() {
       Object.entries(errors).forEach(([key, message]) =>
         setError(key, { type: 'manual', message }),
       );
-      clearUser();
     },
   });
 

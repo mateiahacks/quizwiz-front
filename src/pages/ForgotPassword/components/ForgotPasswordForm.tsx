@@ -1,20 +1,44 @@
-import { Button, Input } from '@/components';
-import { ChangePasswordValidation } from '@/schemas';
-import { ChangePasswordFields } from '@/types';
+import { Button, Input, Loader } from '@/components';
+import { toastSuccess } from '@/helpers';
+import { ForgotPasswordValidation } from '@/schemas';
+import { forgotPassword } from '@/services/auth';
+import { ForgotPasswordFormFields } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { AxiosError } from 'axios';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useMutation } from 'react-query';
 
 function ForgotPasswordForm() {
-  const formMethods = useForm<ChangePasswordFields>({
-    resolver: zodResolver(ChangePasswordValidation),
+  const formMethods = useForm<ForgotPasswordFormFields>({
+    resolver: zodResolver(ForgotPasswordValidation),
     mode: 'all',
     reValidateMode: 'onChange',
   });
 
-  const { handleSubmit } = formMethods;
+  const { handleSubmit, reset, setError } = formMethods;
 
-  const onSubmit = (data: ChangePasswordFields) => {
-    console.log(data);
+  const { mutate: sendResetLink, isLoading } = useMutation({
+    mutationFn: (data: ForgotPasswordFormFields) => forgotPassword(data),
+    onSuccess: () => {
+      reset();
+      toastSuccess(
+        'Verification link sent',
+        'verification link is sent to your email',
+      );
+    },
+    onError: (error: AxiosError<{ errors: Record<string, string> }>) => {
+      if (!error.response?.data?.errors) {
+        return;
+      }
+      const errors = error.response?.data.errors;
+      Object.entries(errors).forEach(([key, message]) =>
+        setError(key, { type: 'manual', message }),
+      );
+    },
+  });
+
+  const onSubmit = (data: ForgotPasswordFormFields) => {
+    sendResetLink(data);
   };
 
   return (
@@ -40,7 +64,7 @@ function ForgotPasswordForm() {
             type='email'
           />
         </div>
-        <Button className='mt-3'>Send</Button>
+        <Button className='mt-3'>{isLoading ? <Loader /> : 'Send'}</Button>
       </form>
     </FormProvider>
   );

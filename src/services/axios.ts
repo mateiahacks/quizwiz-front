@@ -12,11 +12,10 @@ instance.interceptors.response.use(
   },
   (error: AxiosError) => {
     if (error.code === 'ERR_NETWORK' || error.status === 500) {
-      window.location.href = '/500';
+      //window.location.href = '/500';
     }
     const { response } = error;
     console.log(response);
-    throw error;
   },
 );
 

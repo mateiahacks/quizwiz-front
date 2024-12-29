@@ -1,4 +1,8 @@
-import { LoginFormFields, RegisterFormFields } from '@/types';
+import {
+  ForgotPasswordFormFields,
+  LoginFormFields,
+  RegisterFormFields,
+} from '@/types';
 import axios from './axios';
 import { AxiosResponse } from 'axios';
 import { User } from '@/types/apiCalls';
@@ -31,6 +35,12 @@ export const logout = async () => {
 
 export const getUser = async () => {
   return await axios.get('/api/user');
+};
+
+export const forgotPassword = async (data: ForgotPasswordFormFields) => {
+  await initializeCsrf();
+
+  return await axios.post('/api/forgot-password', data);
 };
 
 export const verifyEmail = async (url: string): Promise<AxiosResponse> => {

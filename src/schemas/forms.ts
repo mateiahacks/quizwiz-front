@@ -28,6 +28,11 @@ export const LoginValidation = z.object({
     .string()
     .min(3, { message: AUTH_ERROR_MESSAGES.MIN_SYMBOLS('Password') }),
 });
-export const ChangePasswordValidation = z.object({
+
+export const ForgotPasswordValidation = z.object({
+  email: z.string().email({ message: AUTH_ERROR_MESSAGES.EMAIL }),
+});
+
+export const ResetPasswordValidation = z.object({
   email: z.string().email({ message: AUTH_ERROR_MESSAGES.EMAIL }),
 });
