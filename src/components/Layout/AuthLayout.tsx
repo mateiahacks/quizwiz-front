@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Link, Outlet } from 'react-router-dom';
 import { useAuth } from '@/hooks';
 import { AUTH_PAGE_COVERS } from '@/helpers';
 import { BackLink } from '../Button';
@@ -9,11 +9,9 @@ export default function AuthLayout() {
   return (
     <main className='w-full h-screen flex'>
       <div className='relative hidden w-[45%] md:block'>
-        <img
-          src='/assets/logo.png'
-          alt='quizwiz-logo'
-          className='absolute top-10 left-10 w-20'
-        />
+        <Link to={'/'} className='absolute top-10 left-10 w-20'>
+          <img src='/assets/logo.png' alt='quizwiz-logo' />
+        </Link>
         <img
           src={AUTH_PAGE_COVERS[currentPath]}
           alt='register cover image'

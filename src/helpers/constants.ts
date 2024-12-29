@@ -2,6 +2,7 @@ export const AUTH_PAGE_COVERS: { [key: string]: string } = {
   '/login': '/assets/login-cover.png',
   '/register': '/assets/register-cover.png',
   '/forgot-password': '/assets/forgot-password-cover.png',
+  '/reset-password': '/assets/forgot-password-cover.png',
 };
 
 export const AUTH_ERROR_MESSAGES = {

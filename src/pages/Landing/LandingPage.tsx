@@ -17,7 +17,7 @@ function LandingPage() {
           <img
             src='/assets/landing-page-icon.svg'
             alt='landing-page-icon'
-            className='z-10 absolute -top-24 left-[10%] w-80'
+            className='absolute -top-24 left-[10%] w-80'
           />
         </div>
       </div>

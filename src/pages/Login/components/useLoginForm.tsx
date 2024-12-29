@@ -8,11 +8,9 @@ import { AxiosError } from 'axios';
 import { useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { useMutation } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 
 export default function useLoginForm() {
   const [remember, toggleRemember] = useToggle(false);
-  const navigate = useNavigate();
   const { storeUser } = useContext(AuthContext);
 
   const formMethods = useForm<LoginFormFields>({
@@ -26,9 +24,10 @@ export default function useLoginForm() {
   const mutationMethods = useMutation({
     mutationFn: (data: LoginFormFields) => login(data),
     onSuccess: (res) => {
-      console.log(res);
+      if (!res) {
+        return;
+      }
       storeUser(res.data);
-      navigate('/');
     },
     onError: (error: AxiosError) => {
       if (error.status === 401) {

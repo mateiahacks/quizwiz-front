@@ -6,6 +6,7 @@ import {
   VeriftPage,
   LandingPage,
   ForgotPassword,
+  ResetPassword,
 } from './pages';
 import App from './App';
 import { Page500 } from './pages';
@@ -44,6 +45,10 @@ const router = createBrowserRouter([
           {
             path: '/forgot-password',
             element: <ForgotPassword />,
+          },
+          {
+            path: '/reset-password',
+            element: <ResetPassword />,
           },
         ],
       },

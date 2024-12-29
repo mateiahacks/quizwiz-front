@@ -5,7 +5,7 @@ import {
 } from '@/types';
 import axios from './axios';
 import { AxiosResponse } from 'axios';
-import { User } from '@/types/apiCalls';
+import { ResetPasswordDto, User } from '@/types/apiCalls';
 
 export const initializeCsrf = async () => {
   await axios.get('/sanctum/csrf-cookie');
@@ -41,6 +41,12 @@ export const forgotPassword = async (data: ForgotPasswordFormFields) => {
   await initializeCsrf();
 
   return await axios.post('/api/forgot-password', data);
+};
+
+export const resetPassword = async (data: ResetPasswordDto) => {
+  await initializeCsrf();
+
+  return await axios.post('/api/reset-password', data);
 };
 
 export const verifyEmail = async (url: string): Promise<AxiosResponse> => {

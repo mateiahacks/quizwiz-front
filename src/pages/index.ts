@@ -4,3 +4,4 @@ export * from './Register';
 export * from './Verify';
 export * from './Error';
 export * from './ForgotPassword';
+export * from './ResetPassword';
