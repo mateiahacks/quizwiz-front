@@ -4,23 +4,15 @@ import { Button } from '@/components/Button';
 import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { AuthContext } from '@/contexts';
-
-type Props = {
-  isOpen: boolean;
-  toggleIsOpen: () => void;
-};
+import { ModalProps } from '@/types/components';
 
 const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
   const { user, logout } = useContext(AuthContext);
 
-  const handleClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-  };
-
   return (
     <div
       className='absolute px-7 pb-7 pt-2 w-[70%] flex flex-col gap-4 bg-white'
-      onClick={handleClick}
+      onClick={(e) => e.stopPropagation()}
     >
       <div className='flex items-center justify-between w-full border-b border-light-gray py-5'>
         <img src='/assets/logo.png' alt='quizwiz logo' />
@@ -65,7 +57,7 @@ const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
   );
 };
 
-const MenuModal = ({ isOpen, toggleIsOpen }: Props) => {
+const MenuModal: React.FC<ModalProps> = ({ isOpen, toggleIsOpen }) => {
   return (
     <Modal
       isOpen={isOpen}

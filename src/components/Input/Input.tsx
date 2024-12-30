@@ -1,15 +1,14 @@
-import { HTMLProps, useState } from 'react';
+import { useState } from 'react';
 import { cn } from '@/helpers';
 import RenderEyeIcon from './RenderEyeIcon';
 import { useFormContext } from 'react-hook-form';
+import { InputProps } from './types';
 
-type Props = {
-  label: string;
-  name: string;
-  isPassword?: boolean;
-} & HTMLProps<HTMLInputElement>;
-
-export default function Input({ isPassword = false, label, ...props }: Props) {
+const Input: React.FC<InputProps> = ({
+  isPassword = false,
+  label,
+  ...props
+}) => {
   const [type, setType] = useState<string | undefined>(props.type);
   const {
     formState: { errors },
@@ -45,4 +44,6 @@ export default function Input({ isPassword = false, label, ...props }: Props) {
       )}
     </div>
   );
-}
+};
+
+export default Input;

@@ -1,13 +1,9 @@
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
-import { ReactNode } from 'react';
 import Footer from './Footer';
+import { DefaultLayoutProps } from './types';
 
-type Props = {
-  children?: ReactNode;
-};
-
-function DefaultLayout({ children }: Props) {
+const DefaultLayout: React.FC<DefaultLayoutProps> = ({ children }) => {
   return (
     <main className='w-full flex flex-col'>
       <Header />
@@ -16,6 +12,6 @@ function DefaultLayout({ children }: Props) {
       <Footer />
     </main>
   );
-}
+};
 
 export default DefaultLayout;

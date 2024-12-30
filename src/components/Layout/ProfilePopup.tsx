@@ -1,30 +1,14 @@
-import { AuthContext } from '@/contexts';
-import { useClickAway } from '@/hooks';
-import { useContext, useRef } from 'react';
+import React from 'react';
+import useProfilePopup from './hooks/ueProfilePopup';
+import { ModalProps } from '@/types/components';
 
-type Props = {
-  isOpen?: boolean;
-  toggleIsOpen: () => void;
-};
-
-const ProfilePopup = ({ toggleIsOpen }: Props) => {
-  const { user, logout } = useContext(AuthContext);
-  const ref = useRef(null);
-  useClickAway(ref, toggleIsOpen);
-
-  const handleClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-  };
-
-  const _logout = () => {
-    logout();
-    toggleIsOpen();
-  };
+const ProfilePopup: React.FC<ModalProps> = ({ toggleIsOpen }) => {
+  const { ref, logout, user } = useProfilePopup(toggleIsOpen);
 
   return (
     <div
       className='z-20 px-5 py-7 bg-white w-fit absolute right-10 top-5 rounded-md shadow-md space-y-4'
-      onClick={handleClick}
+      onClick={(e) => e.stopPropagation()}
       ref={ref}
     >
       <img
@@ -41,7 +25,7 @@ const ProfilePopup = ({ toggleIsOpen }: Props) => {
           src='/assets/logout-icon.svg'
           alt='logout'
           className='cursor-pointer'
-          onClick={_logout}
+          onClick={logout}
         />
       </div>
     </div>

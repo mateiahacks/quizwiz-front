@@ -1,13 +1,8 @@
 import { cn } from '@/helpers';
 import CheckIcon from '../Icons/CheckIcon';
+import { Props } from './types';
 
-type Props = {
-  label: string;
-  isChecked: boolean;
-  toggleChecked: () => void;
-};
-
-const RadioButton = ({ label, isChecked, toggleChecked }: Props) => {
+const RadioButton: React.FC<Props> = ({ label, isChecked, toggleChecked }) => {
   return (
     <div className='flex items-center gap-2'>
       <div

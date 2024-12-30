@@ -1,10 +1,6 @@
-import { ReactNode } from 'react';
+import { MobileFormLayoutProps } from './types';
 
-type Props = {
-  children?: ReactNode;
-};
-
-const MobileFormLayout = ({ children }: Props) => {
+const MobileFormLayout: React.FC<MobileFormLayoutProps> = ({ children }) => {
   return (
     <div className='absolute md:relative md:flex md:flex-col md:bg-inherit md:h-full bottom-0 p-10 w-full h-[85%] z-10 rounded-t-3xl bg-white'>
       <img

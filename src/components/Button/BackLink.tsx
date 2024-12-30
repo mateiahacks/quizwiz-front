@@ -2,11 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowIcon } from '../Icons';
 import { cn } from '@/helpers';
 
-type Props = {
-  className?: string;
-};
-
-function BackLink({ className }: Props) {
+const BackLink: React.FC<{ className?: string }> = ({ className }) => {
   const navigate = useNavigate();
 
   return (
@@ -21,6 +17,6 @@ function BackLink({ className }: Props) {
       <p>Back</p>
     </div>
   );
-}
+};
 
 export default BackLink;

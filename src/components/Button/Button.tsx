@@ -1,6 +1,6 @@
-import { cva, VariantProps } from 'class-variance-authority';
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import { cva } from 'class-variance-authority';
 import { cn } from '@/helpers';
+import { ButtonProps } from './types';
 
 const buttonVariants = cva(
   'w-full flex items-center justify-center rounded-lg text-white',
@@ -20,15 +20,13 @@ const buttonVariants = cva(
   },
 );
 
-type Props = {
-  children: ReactNode;
-  className?: string;
-  size?: string;
-  variant?: string;
-} & ButtonHTMLAttributes<HTMLButtonElement> &
-  VariantProps<typeof buttonVariants>;
-
-const Button = ({ variant, size, className, children, ...props }: Props) => {
+const Button: React.FC<ButtonProps> = ({
+  variant,
+  size,
+  className,
+  children,
+  ...props
+}) => {
   return (
     <button
       {...props}

@@ -1,11 +1,7 @@
 import { CrossedEyeIcon, EyeIcon } from '../Icons';
+import { EyeIconProps } from './types';
 
-type Props = {
-  type?: string;
-  handleClick: () => void;
-};
-
-export default function RenderEyeIcon({ type, handleClick }: Props) {
+const RenderEyeIcon: React.FC<EyeIconProps> = ({ type, handleClick }) => {
   return type === 'password' ? (
     <EyeIcon
       className='absolute right-4 top-[45px] cursor-pointer'
@@ -17,4 +13,6 @@ export default function RenderEyeIcon({ type, handleClick }: Props) {
       handleClick={handleClick}
     />
   );
-}
+};
+
+export default RenderEyeIcon;
