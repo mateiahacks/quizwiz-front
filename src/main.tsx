@@ -1,9 +1,9 @@
 import { createRoot } from 'react-dom/client';
 import router from './router.tsx';
-import './index.css';
 import { RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { ToastContainer } from 'react-toastify';
+import './index.css';
 
 const queryClient = new QueryClient();
 

@@ -3,3 +3,7 @@ export { default as CrossedEyeIcon } from './CrossedEyeIcon';
 export { default as ToastSuccessIcon } from './ToastSuccessIcon';
 export { default as ToastWarningIcon } from './ToastWarningIcon';
 export { default as ToastErrorIcon } from './ToastErrorIcon';
+export { default as ArrowIcon } from './ArrowIcon';
+export { default as MenuIcon } from './MenuIcon';
+export { default as BackIcon } from './BackIcon';
+export { default as ServerErrorIcon } from './ServerErrorIcon';

@@ -1,10 +1,6 @@
 import { cn } from '@/helpers';
 
-type Props = {
-  className?: string;
-};
-
-function Loader({ className }: Props) {
+function Loader({ className }: { className?: string }) {
   return (
     <div role='status'>
       <svg

@@ -1,15 +1,14 @@
-import { HTMLProps, useState } from 'react';
+import { useState } from 'react';
 import { cn } from '@/helpers';
 import RenderEyeIcon from './RenderEyeIcon';
 import { useFormContext } from 'react-hook-form';
+import { InputProps } from './types';
 
-type Props = {
-  label: string;
-  name: string;
-  isPassword?: boolean;
-} & HTMLProps<HTMLInputElement>;
-
-export default function Input({ isPassword = false, label, ...props }: Props) {
+const Input: React.FC<InputProps> = ({
+  isPassword = false,
+  label,
+  ...props
+}) => {
   const [type, setType] = useState<string | undefined>(props.type);
   const {
     formState: { errors },
@@ -24,14 +23,14 @@ export default function Input({ isPassword = false, label, ...props }: Props) {
 
   return (
     <div className='relative flex flex-col gap-1'>
-      <label className='text-gray text-md'>{label}</label>
+      <label className='text-gray text-sm'>{label}</label>
       <input
         {...props}
         {...register(props.name)}
         type={type}
         className={cn(
-          'w-full h-[58px] px-4 border border-light-gray rounded-xl',
-          'text-md',
+          'w-full h-[3.4rem] px-4 border border-light-gray rounded-xl',
+          'text-sm',
           errors[props.name] && 'border-danger',
         )}
       />
@@ -45,4 +44,6 @@ export default function Input({ isPassword = false, label, ...props }: Props) {
       )}
     </div>
   );
-}
+};
+
+export default Input;
