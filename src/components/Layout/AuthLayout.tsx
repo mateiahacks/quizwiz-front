@@ -1,10 +1,14 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '@/hooks';
 import { AUTH_PAGE_COVERS } from '@/helpers';
 import { BackLink } from '../Button';
 
 export default function AuthLayout() {
-  const { currentPath } = useAuth();
+  const { currentPath, user } = useAuth();
+
+  if (user) {
+    return <Navigate to={'/'} />;
+  }
 
   return (
     <main className='w-full h-screen flex'>
