@@ -29,7 +29,7 @@ const Input: React.FC<InputProps> = ({
         {...register(props.name)}
         type={type}
         className={cn(
-          'w-full h-[55px] px-4 border border-light-gray rounded-xl',
+          'w-full h-[3.4rem] px-4 border border-light-gray rounded-xl',
           'text-sm',
           errors[props.name] && 'border-danger',
         )}

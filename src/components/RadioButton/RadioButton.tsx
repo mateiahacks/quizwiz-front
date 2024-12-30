@@ -10,12 +10,12 @@ const RadioButton: React.FC<Props> = ({ label, isChecked, toggleChecked }) => {
         className={cn(
           'cursor-pointer w-5 h-5 rounded-full border border-medium-gray',
           isChecked && 'bg-black',
-          'flex items-center justify-center pt-[1px]',
+          'flex items-center justify-center pt-[0.063rem]',
         )}
       >
         <CheckIcon />
       </div>
-      <p className='text-gray text-xs md:text-[15px]'>{label}</p>
+      <p className='text-gray text-xs md:text-[0.9rem]'>{label}</p>
     </div>
   );
 };
