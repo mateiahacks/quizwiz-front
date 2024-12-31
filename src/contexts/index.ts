@@ -1,2 +1,2 @@
-export { default as AuthContextProvider } from './auth/AuthContextProvider';
-export * from './auth/AuthContext';
+export * from './auth';
+export * from './config';

@@ -1,4 +1,9 @@
+import { ConfigContext } from '@/contexts';
+import { useContext } from 'react';
+
 function LandingPage() {
+  const { quiz_count, category_count } = useContext(ConfigContext);
+
   return (
     <section className='relative overflow-hidden'>
       <div className='relative overflow-hidden p-12 md:p-24 text-medium-gray space-y-10 h-[37.5rem] md:h-auto'>
@@ -22,11 +27,11 @@ function LandingPage() {
         </div>
       </div>
       <div className='p-12 md:p-24 bg-orange h-56 text-white font-extrabold space-y-2 flex flex-col justify-center'>
-        <h2 className='text-6xl'>200+</h2>
+        <h2 className='text-6xl'>{quiz_count}</h2>
         <h2 className='text-4xl'>Quiz games</h2>
       </div>
       <div className='p-12 md:p-24 bg-purple h-56 text-white font-extrabold space-y-2 flex flex-col justify-center'>
-        <h2 className='text-6xl'>25+</h2>
+        <h2 className='text-6xl'>{category_count}</h2>
         <h2 className='text-4xl'>Different genre</h2>
       </div>
       <div className='hidden md:flex absolute bg-black w-[75rem] h-[75rem] rounded-full -bottom-[37.5rem] -right-[18.75rem]'>
