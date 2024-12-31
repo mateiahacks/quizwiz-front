@@ -1,7 +1,7 @@
 import { Config } from '@/types';
 import { createContext } from 'react';
 
-const defaults: Config = {
+export const defaults: Config = {
   facebook: '',
   phone: '',
   email: '',

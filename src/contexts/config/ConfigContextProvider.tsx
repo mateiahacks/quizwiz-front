@@ -1,25 +1,22 @@
-import { ReactNode } from 'react';
-import { ConfigContext } from './ConfigContext';
+import { ReactNode, useState } from 'react';
+import { ConfigContext, defaults } from './ConfigContext';
 import { useQuery } from 'react-query';
 import { getConfigs } from '@/services/configs';
 import { GET_CONFIGS_QUERY_KEY } from '@/config';
+import { Config } from '@/types';
 
-const ConfigContextProvider = ({ children }: { children: ReactNode }) => {
-  const { data } = useQuery({
+const ConfigContextProvider: React.FC<{ children: ReactNode }> = ({
+  children,
+}) => {
+  const [config, setConfig] = useState<Config>(defaults);
+  useQuery({
     queryKey: [GET_CONFIGS_QUERY_KEY],
     queryFn: () => getConfigs(),
+    onSuccess: (res) => setConfig(res.data),
   });
 
-  console.log(data);
-
-  if (!data) {
-    return null;
-  }
-
   return (
-    <ConfigContext.Provider value={data.data}>
-      {children}
-    </ConfigContext.Provider>
+    <ConfigContext.Provider value={config}>{children}</ConfigContext.Provider>
   );
 };
 
