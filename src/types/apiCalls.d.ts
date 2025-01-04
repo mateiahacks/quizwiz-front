@@ -19,3 +19,8 @@ export type Config = {
   quiz_count: number;
   category_count: number;
 };
+
+export type Category = {
+  id: number;
+  name: string;
+};
