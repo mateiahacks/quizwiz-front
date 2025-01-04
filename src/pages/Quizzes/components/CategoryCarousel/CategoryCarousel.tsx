@@ -41,6 +41,7 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
       style={{
         width: (items.length + 1) * 100,
       }}
+      className='max-w-max md:max-w-[100%]'
     >
       <Slider {...settings}>
         <CategoryCarouselItem
