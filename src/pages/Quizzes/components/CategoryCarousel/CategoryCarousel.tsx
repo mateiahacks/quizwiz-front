@@ -34,8 +34,6 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
 
   const { category, setFilters } = useQuizFilter();
 
-  console.log(category);
-
   return (
     <div
       style={{
