@@ -2,13 +2,17 @@ import { Button, LoadMoreArrow } from '@/components';
 import { CategoryCarousel } from './components';
 import { QuizList } from './components';
 import { useQuizPage } from './hooks';
+import { FilterButton } from './components';
 
 const QuizPage = () => {
   const { categories, quizPages, fetchNextPage, hasNextPage } = useQuizPage();
 
   return (
     <div className='py-5 px-5 md:px-20 space-y-14 flex flex-col items-center md:block'>
-      <CategoryCarousel items={categories} />
+      <div className='w-full flex items-center justify-between'>
+        <CategoryCarousel items={categories} />
+        <FilterButton />
+      </div>
       <QuizList pages={quizPages} />
       {hasNextPage && (
         <Button
