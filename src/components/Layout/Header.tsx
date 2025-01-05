@@ -6,8 +6,14 @@ import { useHeaderState } from '@/hooks';
 import ProfilePopup from './ProfilePopup';
 
 function Header() {
-  const { showMenu, toggleShowMenu, showProfile, toggleShowProfile, user } =
-    useHeaderState();
+  const {
+    showMenu,
+    toggleShowMenu,
+    showProfile,
+    toggleShowProfile,
+    user,
+    isActive,
+  } = useHeaderState();
 
   return (
     <div className='w-full flex items-center justify-between bg-white border-b border-[#F2F4F7] h-20 px-5 md:px-20'>
@@ -19,7 +25,10 @@ function Header() {
             className='w-20 cursor-pointer'
           />
         </Link>
-        <Link to={'/quizzes'} className='hidden md:block'>
+        <Link to={'/quizzes'} className='hidden md:flex items-center gap-2'>
+          {isActive('/quizzes') && (
+            <div className='w-2 h-2 rounded-full bg-purple'></div>
+          )}
           <p className='text-gray font-bold text-md'>Quizzes</p>
         </Link>
       </div>
