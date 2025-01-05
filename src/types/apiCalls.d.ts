@@ -4,6 +4,12 @@ export type User = {
   id: number;
   name: string;
   email: string;
+  pivot: {
+    quiz_id: string;
+    user_id: string;
+    completion_date: string;
+    points: number;
+  };
 };
 
 export type ResetPasswordDto = {
@@ -28,20 +34,21 @@ export type Category = {
 export type Difficulty = {
   id: number;
   name: string;
-  bg_color: string | null;
-  text_color: string | null;
+  bg_color: string;
+  text_color: string;
 };
 
 export type Quiz = {
   id: number;
   title: string;
-  image: string;
+  image?: string;
   difficulty_id: number;
   total_time: number;
   instructions: string;
   created_at: string;
   categories: Category[];
   users: User[];
+  questions_sum_points: number;
   difficulty: Difficulty;
 };
 

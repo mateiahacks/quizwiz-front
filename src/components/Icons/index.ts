@@ -7,3 +7,6 @@ export { default as ArrowIcon } from './ArrowIcon';
 export { default as MenuIcon } from './MenuIcon';
 export { default as BackIcon } from './BackIcon';
 export { default as ServerErrorIcon } from './ServerErrorIcon';
+export { default as CompletedIcon } from './CompletedIcon';
+export { default as NotCompletedIcon } from './NotCompletedIcon';
+export { default as DifficultyIcon } from './DifficultyIcon';
