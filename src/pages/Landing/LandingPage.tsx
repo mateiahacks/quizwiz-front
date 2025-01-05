@@ -15,7 +15,7 @@ function LandingPage() {
         <p className='text-xl md:text-4xl text-center md:text-left'>
           Play with us, Explore with us
         </p>
-        <div className='p-28 flex md:hidden absolute left-0 -bottom-[12.5rem] w-[28.125rem] h-[3.125rem] bg-black rounded-full'>
+        <div className='p-28 flex md:hidden absolute left-0 -bottom-[12.0rem] h-[30rem] bg-black rounded-full'>
           <p className='m-auto text-4xl text-white font-bold mt-0'>
             Our mission is to entartain & educate
           </p>
