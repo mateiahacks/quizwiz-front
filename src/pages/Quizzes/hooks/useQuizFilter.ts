@@ -1,17 +1,20 @@
+import { QuizFilter } from '@/types';
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 export default function useQuizFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const category = Number(searchParams.get('category'));
+  const categories = searchParams
+    .get('categories')
+    ?.split(',')
+    .map((e) => Number(e));
 
   const setFilters = useCallback(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (filters: any) => {
+    (filters: QuizFilter) => {
       setSearchParams((params: URLSearchParams) => {
-        if (filters.category) {
-          params.set('category', filters.category);
+        if (filters.categories) {
+          params.set('categories', filters.categories.join(','));
         }
         return params;
       });
@@ -27,7 +30,7 @@ export default function useQuizFilter() {
   };
 
   return {
-    category,
+    categories,
     deleteFilter,
     setFilters,
   };

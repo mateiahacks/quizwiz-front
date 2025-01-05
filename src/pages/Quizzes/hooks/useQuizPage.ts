@@ -1,14 +1,29 @@
-import { GET_CATEGOIRES_QUERY_KEY } from '@/config';
-import { fetchCategories } from '@/services/quizzes';
-import { useQuery } from 'react-query';
+import { GET_CATEGOIRES_QUERY_KEY, GET_QUIZZES_QUERY_KEY } from '@/config';
+import { fetchCategories, filterQuizzes } from '@/services/quizzes';
+import { useInfiniteQuery, useQuery } from 'react-query';
+import useQuizFilter from './useQuizFilter';
 
 export default function useQuizPage() {
-  const categoriesQuery = useQuery({
+  const { categories } = useQuizFilter();
+
+  const filters = {
+    'filter[categories]': categories?.join(','),
+  };
+
+  const { data: categoriesResponse } = useQuery({
     queryKey: [GET_CATEGOIRES_QUERY_KEY],
     queryFn: () => fetchCategories(),
   });
 
+  const { data: quizzesResponse } = useInfiniteQuery({
+    queryKey: [GET_QUIZZES_QUERY_KEY, filters],
+    queryFn: () => filterQuizzes(filters),
+    getNextPageParam: (lastPage) =>
+      lastPage.data.next_page_url ? lastPage.data.current_page + 1 : undefined,
+  });
+
   return {
-    categories: categoriesQuery.data ? categoriesQuery.data.data : [],
+    categories: categoriesResponse ? categoriesResponse.data : [],
+    quizPages: quizzesResponse ? quizzesResponse.pages : [],
   };
 }

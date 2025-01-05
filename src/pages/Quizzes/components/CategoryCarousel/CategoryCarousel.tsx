@@ -32,7 +32,7 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
     slidesToScroll: 1,
   };
 
-  const { category, setFilters } = useQuizFilter();
+  const { categories, setFilters, deleteFilter } = useQuizFilter();
 
   return (
     <div
@@ -47,15 +47,15 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
             id: 0,
             name: 'All Quizzes',
           }}
-          isSelected={category === 0}
-          onClick={() => setFilters({ category: '0' })}
+          isSelected={!categories}
+          onClick={() => deleteFilter('categories')}
         />
         {items.map((item) => (
           <CategoryCarouselItem
             key={item.id}
             item={item}
-            isSelected={item.id === category}
-            onClick={() => setFilters({ category: item.id })}
+            isSelected={categories?.includes(item.id)}
+            onClick={() => setFilters({ categories: [item.id] })}
           />
         ))}
       </Slider>
