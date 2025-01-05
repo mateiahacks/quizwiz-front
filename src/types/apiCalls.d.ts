@@ -54,4 +54,5 @@ export type Quiz = {
 
 export type QuizFilter = {
   'filter[categories]'?: string;
+  page?: number;
 };

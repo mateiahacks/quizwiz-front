@@ -14,7 +14,7 @@ const QuizCard: React.FC<QuizCardProps> = ({ quiz }) => {
   const completion_user = quiz.users.find((u) => u.id === user?.id);
 
   return (
-    <div className='w-[23rem] p-5 space-y-6'>
+    <div className='w-[23rem] p-5 space-y-6 shadow-lg rounded-lg'>
       <img
         src={
           quiz.image ? storageUrl(quiz.image) : 'https://placehold.co/300x250'

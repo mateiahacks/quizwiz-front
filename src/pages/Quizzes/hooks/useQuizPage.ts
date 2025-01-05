@@ -15,9 +15,13 @@ export default function useQuizPage() {
     queryFn: () => fetchCategories(),
   });
 
-  const { data: quizzesResponse } = useInfiniteQuery({
+  const {
+    data: quizzesResponse,
+    fetchNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
     queryKey: [GET_QUIZZES_QUERY_KEY, filters],
-    queryFn: () => filterQuizzes(filters),
+    queryFn: ({ pageParam }) => filterQuizzes({ ...filters, page: pageParam }),
     getNextPageParam: (lastPage) =>
       lastPage.data.next_page_url ? lastPage.data.current_page + 1 : undefined,
   });
@@ -25,5 +29,7 @@ export default function useQuizPage() {
   return {
     categories: categoriesResponse ? categoriesResponse.data : [],
     quizPages: quizzesResponse ? quizzesResponse.pages : [],
+    fetchNextPage,
+    hasNextPage,
   };
 }

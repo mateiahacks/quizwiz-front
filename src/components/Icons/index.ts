@@ -10,3 +10,4 @@ export { default as ServerErrorIcon } from './ServerErrorIcon';
 export { default as CompletedIcon } from './CompletedIcon';
 export { default as NotCompletedIcon } from './NotCompletedIcon';
 export { default as DifficultyIcon } from './DifficultyIcon';
+export { default as LoadMoreArrow } from './LoadMoreArrow';
