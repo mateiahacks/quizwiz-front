@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/Button';
 import { useHeaderState } from '@/hooks';
 import ProfilePopup from './ProfilePopup';
+import { SearchInput } from '@/components';
 
 function Header() {
   const {
@@ -13,6 +14,8 @@ function Header() {
     toggleShowProfile,
     user,
     isActive,
+    handleSearchChange,
+    searchInputRef,
   } = useHeaderState();
 
   return (
@@ -32,28 +35,31 @@ function Header() {
           <p className='text-gray font-bold text-md'>Quizzes</p>
         </Link>
       </div>
-      {!user && (
-        <div className='items-center gap-5 hidden md:flex'>
-          <Link to={'/register'}>
-            <Button size='sm' className='w-24'>
-              Sign up
-            </Button>
-          </Link>
-          <Link to={'/login'}>
-            <Button variant='light' size='sm' className='w-24'>
-              Log in
-            </Button>
-          </Link>
-        </div>
-      )}
-      {user && (
-        <img
-          src='/assets/avatar.png'
-          alt='avatar'
-          className='w-10 h-10 object-cover object-center rounded-full cursor-pointer hidden md:block'
-          onClick={toggleShowProfile}
-        />
-      )}
+      <div className='flex items-center gap-5'>
+        <SearchInput ref={searchInputRef} onChange={handleSearchChange} />
+        {!user && (
+          <div className='items-center gap-5 hidden md:flex'>
+            <Link to={'/register'}>
+              <Button size='sm' className='w-24'>
+                Sign up
+              </Button>
+            </Link>
+            <Link to={'/login'}>
+              <Button variant='light' size='sm' className='w-24'>
+                Log in
+              </Button>
+            </Link>
+          </div>
+        )}
+        {user && (
+          <img
+            src='/assets/avatar.png'
+            alt='avatar'
+            className='w-10 h-10 object-cover object-center rounded-full cursor-pointer hidden md:block'
+            onClick={toggleShowProfile}
+          />
+        )}
+      </div>
       <MenuIcon
         className='block md:hidden cursor-pointer'
         onClick={toggleShowMenu}

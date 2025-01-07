@@ -4,10 +4,11 @@ import { useInfiniteQuery, useQuery } from 'react-query';
 import useQuizFilter from './useQuizFilter';
 
 export default function useQuizPage() {
-  const { categories } = useQuizFilter();
+  const { categories, title } = useQuizFilter();
 
   const filters = {
     'filter[categories]': categories?.join(','),
+    'filter[title]': title,
   };
 
   const { data: categoriesResponse } = useQuery({
