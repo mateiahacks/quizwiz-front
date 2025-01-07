@@ -22,7 +22,7 @@ function Header() {
   } = useHeaderState();
 
   return (
-    <div className='w-full flex items-center justify-between bg-white border-b border-[#F2F4F7] h-20 px-5 md:px-20'>
+    <div className='w-full flex items-center justify-between bg-white border-b border-[#F2F4F7] h-20 px-5 md:px-20 relative'>
       <div className='flex items-center gap-16'>
         <Link to={'/'}>
           <img
@@ -39,6 +39,9 @@ function Header() {
         </Link>
       </div>
       <div className='flex items-center gap-5'>
+        {showSearch && (
+          <div className='block md:hidden absolute bg-white w-full h-full left-0 top-0'></div>
+        )}
         {!showSearch && <FakeSearchInput toggleShowSearch={toggleShowSearch} />}
         {showSearch && (
           <SearchInput

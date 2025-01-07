@@ -9,7 +9,7 @@ const QuizPage = () => {
 
   return (
     <div className='py-5 px-5 md:px-20 space-y-14 flex flex-col items-center md:block'>
-      <div className='w-full flex items-center justify-between'>
+      <div className='block space-y-5 md:space-y-0 md:flex w-full items-center justify-between'>
         <CategoryCarousel items={categories} />
         <FilterButton />
       </div>
