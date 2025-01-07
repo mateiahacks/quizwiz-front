@@ -1,12 +1,28 @@
 import { forwardRef } from 'react';
 import { Props } from './types';
+import { XIcon } from '../Icons';
+import { SearchIcon } from '../Icons';
 
-const SearchInput = forwardRef<HTMLInputElement, Props>(({ ...props }, ref) => {
-  return (
-    <div>
-      <input ref={ref} type='text' className='border px-5 h-9' {...props} />
-    </div>
-  );
-});
+const SearchInput = forwardRef<HTMLInputElement, Props>(
+  ({ toggleShowSearch, ...props }, ref) => {
+    return (
+      <div className='flex items-center relative'>
+        <SearchIcon className='absolute left-5 top-[0.85rem]' />
+        <input
+          ref={ref}
+          type='text'
+          className='border border-[#D0D5DD] px-5 pl-10 h-10 rounded-l-lg text-xs'
+          {...props}
+        />
+        <div
+          onClick={toggleShowSearch}
+          className='border border-l-0 rounded-r-lg border-[#D0D5DD] w-10 h-10 flex items-center justify-center cursor-pointer'
+        >
+          <XIcon />
+        </div>
+      </div>
+    );
+  },
+);
 
 export default SearchInput;

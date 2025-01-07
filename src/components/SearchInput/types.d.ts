@@ -1,3 +1,5 @@
 import { HTMLProps } from 'react';
 
-export type Props = {} & HTMLProps<HTMLInputElement>;
+export type Props = {
+  toggleShowSearch: () => void;
+} & HTMLProps<HTMLInputElement>;

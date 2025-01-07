@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { useHeaderState } from '@/hooks';
 import ProfilePopup from './ProfilePopup';
 import { SearchInput } from '@/components';
+import FakeSearchInput from '../SearchInput/FakeSearchInput';
 
 function Header() {
   const {
@@ -12,6 +13,8 @@ function Header() {
     toggleShowMenu,
     showProfile,
     toggleShowProfile,
+    showSearch,
+    toggleShowSearch,
     user,
     isActive,
     handleSearchChange,
@@ -36,7 +39,15 @@ function Header() {
         </Link>
       </div>
       <div className='flex items-center gap-5'>
-        <SearchInput ref={searchInputRef} onChange={handleSearchChange} />
+        {!showSearch && <FakeSearchInput toggleShowSearch={toggleShowSearch} />}
+        {showSearch && (
+          <SearchInput
+            ref={searchInputRef}
+            onChange={handleSearchChange}
+            toggleShowSearch={toggleShowSearch}
+            placeholder='Search'
+          />
+        )}
         {!user && (
           <div className='items-center gap-5 hidden md:flex'>
             <Link to={'/register'}>
