@@ -10,6 +10,7 @@ import {
 } from './pages';
 import App from './App';
 import { Page500 } from './pages';
+import { QuizPage } from './pages/Quizzes';
 
 const router = createBrowserRouter([
   {
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
           {
             path: '/',
             element: <LandingPage />,
+          },
+          {
+            path: '/quizzes',
+            element: <QuizPage />,
           },
           {
             path: '/500',
