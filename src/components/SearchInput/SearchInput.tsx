@@ -11,12 +11,12 @@ const SearchInput = forwardRef<HTMLInputElement, Props>(
         <input
           ref={ref}
           type='text'
-          className='border border-[#D0D5DD] px-5 pl-10 h-10 rounded-l-lg text-xs'
+          className='border border-light-gray px-5 pl-10 h-10 rounded-l-lg text-xs'
           {...props}
         />
         <div
           onClick={toggleShowSearch}
-          className='border border-l-0 rounded-r-lg border-[#D0D5DD] w-10 h-10 flex items-center justify-center cursor-pointer'
+          className='border border-l-0 rounded-r-lg border-light-gray w-10 h-10 flex items-center justify-center cursor-pointer'
         >
           <XIcon />
         </div>

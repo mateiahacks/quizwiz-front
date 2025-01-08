@@ -5,7 +5,7 @@ import { Button } from '@/components/Button';
 import { useHeaderState } from '@/hooks';
 import ProfilePopup from './ProfilePopup';
 import { SearchInput } from '@/components';
-import FakeSearchInput from '../SearchInput/FakeSearchInput';
+import { FakeSearchInput } from '@/components';
 
 function Header() {
   const {

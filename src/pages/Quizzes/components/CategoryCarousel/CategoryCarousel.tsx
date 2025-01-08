@@ -1,32 +1,15 @@
-import Slider, { CustomArrowProps } from 'react-slick';
+import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { CarouselProps } from './types';
-import { ArrowIcon } from '@/components';
+import { SliderRightArrow } from '@/components';
 import CategoryCarouselItem from './CategoryCarouselItem';
-import { useQuizFilter } from '../../hooks';
-
-const RightArrow: React.FC<CustomArrowProps> = ({
-  currentSlide,
-  slideCount = 0,
-  ...props
-}) => {
-  return (
-    <ArrowIcon
-      {...props}
-      className={
-        'rotate-180 absolute -right-10 top-5 cursor-pointer' +
-        (currentSlide === 0 ? ' slick-disabled' : '')
-      }
-      aria-disabled={currentSlide === slideCount - 1 ? true : false}
-    />
-  );
-};
+import { useQuizFilter } from '@/pages/Quizzes/hooks';
 
 const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
   const settings = {
     infinite: true,
-    nextArrow: <RightArrow />,
+    nextArrow: <SliderRightArrow />,
     speed: 300,
     slidesToShow: items.length + 1,
     slidesToScroll: 1,

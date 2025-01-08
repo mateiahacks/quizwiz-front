@@ -13,3 +13,4 @@ export { default as DifficultyIcon } from './DifficultyIcon';
 export { default as LoadMoreArrow } from './LoadMoreArrow';
 export { default as XIcon } from './XIcon';
 export { default as SearchIcon } from './SearchIcon';
+export { default as SliderRightArrow } from './SliderRightArrow';
