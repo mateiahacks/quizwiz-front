@@ -1,14 +1,18 @@
 import { GET_CATEGOIRES_QUERY_KEY, GET_QUIZZES_QUERY_KEY } from '@/config';
 import { fetchCategories, filterQuizzes } from '@/services/quizzes';
 import { useInfiniteQuery, useQuery } from 'react-query';
-import useQuizFilter from './useQuizFilter';
+import { useToggle } from '@/hooks';
+import useFilterUrlData from './useFilterUrlData';
 
 export default function useQuizPage() {
-  const { categories, title } = useQuizFilter();
+  const { categories, title, myQuizzes, notCompleted } = useFilterUrlData();
+  const [showFilter, toggleShowFilter] = useToggle(false);
 
   const filters = {
     'filter[categories]': categories?.join(','),
     'filter[title]': title,
+    'filter[completedByMe]': myQuizzes,
+    'filter[notCompletedByMe]': notCompleted,
   };
 
   const { data: categoriesResponse } = useQuery({
@@ -32,5 +36,7 @@ export default function useQuizPage() {
     quizPages: quizzesResponse ? quizzesResponse.pages : [],
     fetchNextPage,
     hasNextPage,
+    showFilter,
+    toggleShowFilter,
   };
 }
