@@ -1,6 +1,7 @@
 import { Button } from '@/components';
 import CompletionFilters from './CompletionFilters';
-import { useFilterTempData } from '../../hooks';
+import { useFilterTempData } from '@/pages/Quizzes/hooks';
+import DifficultyFilters from './DifficultyFilters';
 
 const Filter = () => {
   const {
@@ -9,6 +10,9 @@ const Filter = () => {
     toggleMyQuizzes,
     toggleNotCompleted,
     handleConfirm,
+    handleLevelSelect,
+    selectedLevels,
+    difficulties,
   } = useFilterTempData();
 
   return (
@@ -16,13 +20,18 @@ const Filter = () => {
       <Button variant='purple' size='sm' onClick={handleConfirm}>
         Confirm
       </Button>
-      <div className='p-5 border border-light-gray rounded-lg w-[30rem]'>
+      <div className='p-5 border border-light-gray rounded-lg w-[30rem] space-y-4'>
         <h1 className='text-xs font-bold text-purple mb-3'>Filter by</h1>
         <CompletionFilters
           myQuizzes={myQuizzes}
           notCompleted={notCompleted}
           toggleMyQuizzes={toggleMyQuizzes}
           toggleNotCompleted={toggleNotCompleted}
+        />
+        <DifficultyFilters
+          difficulties={difficulties}
+          handleSelect={handleLevelSelect}
+          selected={selectedLevels}
         />
       </div>
     </div>

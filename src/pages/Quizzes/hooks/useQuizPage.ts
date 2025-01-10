@@ -3,13 +3,16 @@ import { fetchCategories, filterQuizzes } from '@/services/quizzes';
 import { useInfiniteQuery, useQuery } from 'react-query';
 import { useToggle } from '@/hooks';
 import useFilterUrlData from './useFilterUrlData';
+import { QuizFilter } from '@/types';
 
 export default function useQuizPage() {
-  const { categories, title, myQuizzes, notCompleted } = useFilterUrlData();
+  const { categories, levels, title, myQuizzes, notCompleted } =
+    useFilterUrlData();
   const [showFilter, toggleShowFilter] = useToggle(false);
 
-  const filters = {
-    'filter[categories]': categories?.join(','),
+  const filters: QuizFilter = {
+    'filter[categories]': categories,
+    'filter[difficulty_id]': levels,
     'filter[title]': title,
     'filter[completedByMe]': myQuizzes,
     'filter[notCompletedByMe]': notCompleted,

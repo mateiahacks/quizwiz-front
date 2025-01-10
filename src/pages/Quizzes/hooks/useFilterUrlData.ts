@@ -5,10 +5,8 @@ import { FilterArgument } from './types';
 export default function useQuizFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const categories = searchParams
-    .get('categories')
-    ?.split(',')
-    .map((e) => Number(e));
+  const categories = searchParams.get('categories');
+  const levels = searchParams.get('levels');
   const title = searchParams.get('title');
   const myQuizzes = JSON.parse(searchParams.get('my_quizzes')!);
   const notCompleted = JSON.parse(searchParams.get('not_completed')!);
@@ -17,7 +15,10 @@ export default function useQuizFilter() {
     (filters: FilterArgument) => {
       setSearchParams((params: URLSearchParams) => {
         if (filters.categories) {
-          params.set('categories', filters.categories.join(','));
+          params.set('categories', filters.categories.toString());
+        }
+        if (filters.levels) {
+          params.set('levels', filters.levels.toString());
         }
         if (filters.title !== undefined) {
           params.set('title', filters.title);
@@ -43,6 +44,7 @@ export default function useQuizFilter() {
 
   return {
     categories,
+    levels,
     title,
     myQuizzes,
     notCompleted,

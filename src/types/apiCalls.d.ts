@@ -53,6 +53,10 @@ export type Quiz = {
 };
 
 export type QuizFilter = {
-  'filter[categories]'?: string;
+  'filter[categories]'?: string | null;
+  'filter[difficulty_id]'?: string | null;
+  'filter[title]'?: string | null;
+  'filter[completedByMe]'?: boolean;
+  'filter[notCompletedByMe]'?: boolean;
   page?: number;
 };
