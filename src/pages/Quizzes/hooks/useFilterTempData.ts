@@ -1,12 +1,16 @@
-import { useToggle } from '@/hooks';
+import { useClickAway, useToggle } from '@/hooks';
 import { useFilterUrlData } from '.';
 import { useQuery } from 'react-query';
 import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
 import { fetchCategories, fetchDifficulties } from '@/services/quizzes';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Category, Difficulty } from '@/types';
 
-export default function useFilterTempData() {
+export default function useFilterTempData({
+  toggleShowFilter,
+}: {
+  toggleShowFilter: () => void;
+}) {
   const {
     myQuizzes: storedMyQuizzes,
     notCompleted: storedNotCompleted,
@@ -26,6 +30,9 @@ export default function useFilterTempData() {
 
   const [levels, setLevels] = useState<Difficulty[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+
+  const filterRef = useRef(null);
+  useClickAway(filterRef, toggleShowFilter);
 
   useQuery({
     queryKey: [GET_DIFFICULTIES_QUERY_KEY],
@@ -82,5 +89,6 @@ export default function useFilterTempData() {
     selectedCategories,
     difficulties: levels,
     categories: categories,
+    filterRef,
   };
 }

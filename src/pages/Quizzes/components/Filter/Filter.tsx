@@ -4,7 +4,9 @@ import { useFilterTempData } from '@/pages/Quizzes/hooks';
 import DifficultyFilters from './DifficultyFilters';
 import CategoryFilters from './CategoryFilters';
 
-const Filter = () => {
+const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
+  toggleShowFilter,
+}) => {
   const {
     myQuizzes,
     notCompleted,
@@ -17,10 +19,14 @@ const Filter = () => {
     handleCategorySelect,
     difficulties,
     categories,
-  } = useFilterTempData();
+    filterRef,
+  } = useFilterTempData({ toggleShowFilter });
 
   return (
-    <div className='p-5 bg-white absolute right-20 top-20 rounded-xl border'>
+    <div
+      className='p-5 bg-white absolute right-20 top-20 rounded-xl border'
+      ref={filterRef}
+    >
       <Button variant='purple' size='sm' onClick={handleConfirm}>
         Confirm
       </Button>
