@@ -10,6 +10,7 @@ export default function useQuizFilter() {
   const title = searchParams.get('title');
   const myQuizzes = JSON.parse(searchParams.get('my_quizzes')!);
   const notCompleted = JSON.parse(searchParams.get('not_completed')!);
+  const sort = searchParams.get('sort');
 
   const setFilters = useCallback(
     (filters: FilterArgument) => {
@@ -29,6 +30,9 @@ export default function useQuizFilter() {
         if (filters.not_completed !== undefined) {
           params.set('not_completed', JSON.stringify(filters.not_completed));
         }
+        if (filters.sort !== undefined) {
+          params.set('sort', filters.sort);
+        }
         return params;
       });
     },
@@ -46,6 +50,7 @@ export default function useQuizFilter() {
     categories,
     levels,
     title,
+    sort,
     myQuizzes,
     notCompleted,
     deleteFilter,

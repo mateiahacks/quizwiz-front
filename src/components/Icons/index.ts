@@ -18,3 +18,4 @@ export { default as SliderRightArrow } from './SliderRightArrow';
 export { default as SortArrow } from './SortArrow';
 export { default as DiamondIcon } from './DiamondIcon';
 export { default as DateSortIcon } from './DateSortIcon';
+export { default as Checkmark } from './Checkmark';

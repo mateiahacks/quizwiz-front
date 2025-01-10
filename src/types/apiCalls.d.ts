@@ -58,5 +58,6 @@ export type QuizFilter = {
   'filter[title]'?: string | null;
   'filter[completedByMe]'?: boolean;
   'filter[notCompletedByMe]'?: boolean;
+  sort?: string | null;
   page?: number;
 };

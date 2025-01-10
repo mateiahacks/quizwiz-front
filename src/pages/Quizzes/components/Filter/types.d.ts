@@ -1,4 +1,5 @@
 import { Category, Difficulty } from '@/types';
+import { SORT_TYPES } from '@/helpers';
 
 export type CompletionFilterProps = {
   myQuizzes?: boolean;
@@ -34,5 +35,19 @@ export type CategoryProps = {
 export type SortOptionProps = {
   Icon?: React.ReactNode;
   label?: string;
+  isSelected?: boolean;
   onClick?: () => void;
+};
+
+export type SortType =
+  | SORT_TYPES.TITLE
+  | SORT_TYPES.TITLE_REVERSE
+  | SORT_TYPES.POPULARITY
+  | SORT_TYPES.NEWEST
+  | SORT_TYPES.OLDEST
+  | null;
+
+export type SortsProps = {
+  selected: SortType;
+  setSelected: React.Dispatch<React.SetStateAction<SortType>>;
 };

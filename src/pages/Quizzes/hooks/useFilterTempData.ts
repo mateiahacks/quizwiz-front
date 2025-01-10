@@ -5,6 +5,7 @@ import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
 import { fetchCategories, fetchDifficulties } from '@/services/quizzes';
 import { useRef, useState } from 'react';
 import { Category, Difficulty } from '@/types';
+import { SortType } from '../components/Filter/types';
 
 export default function useFilterTempData({
   toggleShowFilter,
@@ -16,6 +17,7 @@ export default function useFilterTempData({
     notCompleted: storedNotCompleted,
     levels: storedLevels,
     categories: storedCategories,
+    sort: storedSort,
   } = useFilterUrlData();
 
   const [myQuizzes, toggleMyQuizzes] = useToggle(storedMyQuizzes);
@@ -26,6 +28,8 @@ export default function useFilterTempData({
   const [selectedCategories, setSelectedCategories] = useState<number[]>(
     storedCategories ? storedCategories.split(',').map((e) => Number(e)) : [],
   );
+  const [selectedSort, setSelectedSort] = useState<SortType>(storedSort);
+
   const { setFilters } = useFilterUrlData();
 
   const [levels, setLevels] = useState<Difficulty[]>([]);
@@ -74,6 +78,7 @@ export default function useFilterTempData({
       not_completed: notCompleted,
       levels: selectedLevels,
       categories: selectedCategories,
+      sort: selectedSort,
     });
   };
 
@@ -87,6 +92,8 @@ export default function useFilterTempData({
     handleLevelSelect,
     handleCategorySelect,
     selectedCategories,
+    selectedSort,
+    setSelectedSort,
     difficulties: levels,
     categories: categories,
     filterRef,

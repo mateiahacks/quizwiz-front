@@ -6,7 +6,7 @@ import useFilterUrlData from './useFilterUrlData';
 import { QuizFilter } from '@/types';
 
 export default function useQuizPage() {
-  const { categories, levels, title, myQuizzes, notCompleted } =
+  const { categories, levels, title, myQuizzes, notCompleted, sort } =
     useFilterUrlData();
   const [showFilter, toggleShowFilter] = useToggle(false);
 
@@ -16,6 +16,7 @@ export default function useQuizPage() {
     'filter[title]': title,
     'filter[completedByMe]': myQuizzes,
     'filter[notCompletedByMe]': notCompleted,
+    sort: sort,
   };
 
   const { data: categoriesResponse } = useQuery({
