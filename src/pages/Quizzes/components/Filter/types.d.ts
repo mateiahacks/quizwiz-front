@@ -30,3 +30,9 @@ export type CategoryProps = {
   isSelected: boolean;
   onClick: () => void;
 };
+
+export type SortOptionProps = {
+  Icon?: React.ReactNode;
+  label?: string;
+  onClick?: () => void;
+};
