@@ -2,6 +2,7 @@ import { Button } from '@/components';
 import CompletionFilters from './CompletionFilters';
 import { useFilterTempData } from '@/pages/Quizzes/hooks';
 import DifficultyFilters from './DifficultyFilters';
+import CategoryFilters from './CategoryFilters';
 
 const Filter = () => {
   const {
@@ -12,7 +13,10 @@ const Filter = () => {
     handleConfirm,
     handleLevelSelect,
     selectedLevels,
+    selectedCategories,
+    handleCategorySelect,
     difficulties,
+    categories,
   } = useFilterTempData();
 
   return (
@@ -32,6 +36,11 @@ const Filter = () => {
           difficulties={difficulties}
           handleSelect={handleLevelSelect}
           selected={selectedLevels}
+        />
+        <CategoryFilters
+          categories={categories}
+          selected={selectedCategories}
+          handleSelect={handleCategorySelect}
         />
       </div>
     </div>

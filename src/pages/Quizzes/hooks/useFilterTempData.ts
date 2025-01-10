@@ -1,23 +1,36 @@
 import { useToggle } from '@/hooks';
 import { useFilterUrlData } from '.';
 import { useQuery } from 'react-query';
-import { GET_DIFFICULTIES_QUERY_KEY } from '@/config';
-import { fetchDifficulties } from '@/services/quizzes';
+import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
+import { fetchCategories, fetchDifficulties } from '@/services/quizzes';
 import { useState } from 'react';
-import { Difficulty } from '@/types';
+import { Category, Difficulty } from '@/types';
 
 export default function useFilterTempData() {
   const [myQuizzes, toggleMyQuizzes] = useToggle(false);
   const [notCompleted, toggleNotCompleted] = useToggle(false);
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
+  const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
   const { setFilters } = useFilterUrlData();
 
-  const { data: difficultiesResponse } = useQuery({
+  const [levels, setLevels] = useState<Difficulty[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useQuery({
     queryKey: [GET_DIFFICULTIES_QUERY_KEY],
     queryFn: fetchDifficulties,
+    onSuccess: (res) => {
+      setLevels(res.data);
+    },
   });
 
-  console.log(selectedLevels);
+  useQuery({
+    queryKey: [GET_CATEGOIRES_QUERY_KEY],
+    queryFn: fetchCategories,
+    onSuccess: (res) => {
+      setCategories(res.data);
+    },
+  });
 
   const handleLevelSelect = (level: Difficulty) => {
     setSelectedLevels((prevState) => {
@@ -28,11 +41,21 @@ export default function useFilterTempData() {
     });
   };
 
+  const handleCategorySelect = (category: Category) => {
+    setSelectedCategories((prevState) => {
+      if (prevState.includes(category.id)) {
+        return prevState.filter((e) => e !== category.id);
+      }
+      return [...prevState, category.id];
+    });
+  };
+
   const handleConfirm = () => {
     setFilters({
       my_quizzes: myQuizzes,
       not_completed: notCompleted,
       levels: selectedLevels,
+      categories: selectedCategories,
     });
   };
 
@@ -44,6 +67,9 @@ export default function useFilterTempData() {
     handleConfirm,
     selectedLevels,
     handleLevelSelect,
-    difficulties: difficultiesResponse ? difficultiesResponse.data : [],
+    handleCategorySelect,
+    selectedCategories,
+    difficulties: levels,
+    categories: categories,
   };
 }

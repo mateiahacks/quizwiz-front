@@ -8,7 +8,9 @@ const Difficulty: React.FC<DifficultyProps> = ({
 }) => {
   return (
     <div
-      className={cn('text-xs rounded-xl bg-slate-100 px-4 py-2 cursor-pointer')}
+      className={cn(
+        'text-xs rounded-2xl bg-slate-100 px-3 py-1 cursor-pointer',
+      )}
       style={{
         color: isSelected ? 'white' : difficulty.text_color,
         backgroundColor: isSelected ? difficulty.bg_color : 'white',

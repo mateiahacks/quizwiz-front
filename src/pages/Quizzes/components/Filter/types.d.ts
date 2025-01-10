@@ -1,4 +1,4 @@
-import { Difficulty } from '@/types';
+import { Category, Difficulty } from '@/types';
 
 export type CompletionFilterProps = {
   myQuizzes?: boolean;
@@ -16,5 +16,17 @@ export type DifficultyFilterProps = {
 export type DifficultyProps = {
   difficulty: Difficulty;
   isSelected?: boolean;
-  onClick?: () => void;
+  onClick: () => void;
+};
+
+export type CategoryFilterProps = {
+  categories: Category[];
+  selected: number[];
+  handleSelect: (category: Category) => void;
+};
+
+export type CategoryProps = {
+  category: Category;
+  isSelected: boolean;
+  onClick: () => void;
 };
