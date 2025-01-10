@@ -7,10 +7,21 @@ import { useState } from 'react';
 import { Category, Difficulty } from '@/types';
 
 export default function useFilterTempData() {
-  const [myQuizzes, toggleMyQuizzes] = useToggle(false);
-  const [notCompleted, toggleNotCompleted] = useToggle(false);
-  const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
-  const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
+  const {
+    myQuizzes: storedMyQuizzes,
+    notCompleted: storedNotCompleted,
+    levels: storedLevels,
+    categories: storedCategories,
+  } = useFilterUrlData();
+
+  const [myQuizzes, toggleMyQuizzes] = useToggle(storedMyQuizzes);
+  const [notCompleted, toggleNotCompleted] = useToggle(storedNotCompleted);
+  const [selectedLevels, setSelectedLevels] = useState<number[]>(
+    storedLevels ? storedLevels.split(',').map((e) => Number(e)) : [],
+  );
+  const [selectedCategories, setSelectedCategories] = useState<number[]>(
+    storedCategories ? storedCategories.split(',').map((e) => Number(e)) : [],
+  );
   const { setFilters } = useFilterUrlData();
 
   const [levels, setLevels] = useState<Difficulty[]>([]);
