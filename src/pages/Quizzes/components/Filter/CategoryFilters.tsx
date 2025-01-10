@@ -8,7 +8,7 @@ const CategoryFilters: React.FC<CategoryFilterProps> = ({
 }) => {
   return (
     <div className='space-y-3 pb-4'>
-      <h2 className='text-xs font-bold'>Categories</h2>
+      <h2 className='text-xs font-bold font-[Inter]'>Categories</h2>
       <div className='flex flex-wrap items-center gap-2'>
         {categories.map((category) => (
           <Category

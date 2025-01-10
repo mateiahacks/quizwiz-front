@@ -5,7 +5,7 @@ import { Props } from './types';
 const Checkbox: React.FC<Props> = ({ isChecked, label, toggleChecked }) => {
   return (
     <div className='flex items-center gap-3'>
-      <p className='text-xs font-bold'>{label}</p>
+      <p className='text-xs font-bold font-[Inter]'>{label}</p>
       <div
         onClick={toggleChecked}
         className={cn(

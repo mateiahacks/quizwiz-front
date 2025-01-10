@@ -35,7 +35,9 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
       </Button>
       <div className='flex gap-3'>
         <div className='p-5 border border-light-gray rounded-lg w-[30rem] space-y-4'>
-          <h1 className='text-xs font-bold text-purple mb-3'>Filter by</h1>
+          <h1 className='text-xs font-bold text-purple mb-3 font-[Inter]'>
+            Filter by
+          </h1>
           <CompletionFilters
             myQuizzes={myQuizzes}
             notCompleted={notCompleted}

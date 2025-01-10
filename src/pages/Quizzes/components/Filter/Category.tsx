@@ -14,7 +14,7 @@ const Category: React.FC<CategoryProps> = ({
       )}
       onClick={onClick}
     >
-      <p className='font-semibold'>{category.name}</p>
+      <p className='font-semibold font-[Inter]'>{category.name}</p>
     </div>
   );
 };

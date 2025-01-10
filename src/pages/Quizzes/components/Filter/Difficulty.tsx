@@ -17,7 +17,7 @@ const Difficulty: React.FC<DifficultyProps> = ({
       }}
       onClick={onClick}
     >
-      <p className='font-semibold'>{difficulty.name}</p>
+      <p className='font-semibold font-[Inter]'>{difficulty.name}</p>
     </div>
   );
 };
