@@ -39,17 +39,23 @@ function Header() {
         </Link>
       </div>
       <div className='flex items-center gap-5'>
-        {showSearch && (
-          <div className='block md:hidden absolute bg-white w-full h-full left-0 top-0'></div>
-        )}
-        {!showSearch && <FakeSearchInput toggleShowSearch={toggleShowSearch} />}
-        {showSearch && (
-          <SearchInput
-            ref={searchInputRef}
-            onChange={handleSearchChange}
-            toggleShowSearch={toggleShowSearch}
-            placeholder='Search'
-          />
+        {isActive('/quizzes') && (
+          <>
+            {showSearch && (
+              <div className='block md:hidden absolute bg-white w-full h-full left-0 top-0'></div>
+            )}
+            {!showSearch && (
+              <FakeSearchInput toggleShowSearch={toggleShowSearch} />
+            )}
+            {showSearch && (
+              <SearchInput
+                ref={searchInputRef}
+                onChange={handleSearchChange}
+                toggleShowSearch={toggleShowSearch}
+                placeholder='Search'
+              />
+            )}
+          </>
         )}
         {!user && (
           <div className='items-center gap-5 hidden md:flex'>
