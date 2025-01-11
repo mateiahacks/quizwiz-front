@@ -3,7 +3,7 @@ import { useFilterUrlData } from '.';
 import { useQuery } from 'react-query';
 import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
 import { fetchCategories, fetchDifficulties } from '@/services/quizzes';
-import { useRef, useState } from 'react';
+import { ChangeEvent, useRef, useState } from 'react';
 import { Category, Difficulty } from '@/types';
 import { SortType } from '../components/Filter/types';
 
@@ -45,7 +45,7 @@ export default function useFilterTempData({
   const filterRef = useRef(null);
   useClickAway(filterRef, toggleShowFilter);
 
-  useQuery({
+  const { data: levelsResponse } = useQuery({
     queryKey: [GET_DIFFICULTIES_QUERY_KEY],
     queryFn: fetchDifficulties,
     onSuccess: (res) => {
@@ -53,7 +53,7 @@ export default function useFilterTempData({
     },
   });
 
-  useQuery({
+  const { data: categoriesResponse } = useQuery({
     queryKey: [GET_CATEGOIRES_QUERY_KEY],
     queryFn: fetchCategories,
     onSuccess: (res) => {
@@ -102,6 +102,25 @@ export default function useFilterTempData({
     });
   };
 
+  const handleFilterSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setCategories((prevState) => {
+      if (!e.target.value) {
+        return categoriesResponse?.data as Category[];
+      }
+      return prevState.filter((element) =>
+        element.name.toLowerCase().includes(e.target.value.toLowerCase()),
+      );
+    });
+    setLevels((prevState) => {
+      if (!e.target.value) {
+        return levelsResponse?.data as Difficulty[];
+      }
+      return prevState.filter((element) =>
+        element.name.toLowerCase().includes(e.target.value.toLowerCase()),
+      );
+    });
+  };
+
   return {
     myQuizzes,
     toggleMyQuizzes,
@@ -115,6 +134,7 @@ export default function useFilterTempData({
     selectedSort,
     setSelectedSort,
     handleReset,
+    handleFilterSearchChange,
     difficulties: levels,
     categories: categories,
     filterRef,

@@ -12,6 +12,7 @@ const CategoryFilters: React.FC<CategoryFilterProps> = ({
       <div className='flex flex-wrap items-center gap-2'>
         {categories.map((category) => (
           <Category
+            key={category.id}
             category={category}
             isSelected={selected.includes(category.id)}
             onClick={() => handleSelect(category)}

@@ -12,6 +12,7 @@ const DifficultyFilters: React.FC<DifficultyFilterProps> = ({
       <div className='flex flex-wrap items-center gap-2'>
         {difficulties.map((difficulty) => (
           <Difficulty
+            key={difficulty.id}
             difficulty={difficulty}
             isSelected={selected.includes(difficulty.id)}
             onClick={() => handleSelect(difficulty)}

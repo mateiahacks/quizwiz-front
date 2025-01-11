@@ -21,6 +21,7 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
     setSelectedSort,
     handleCategorySelect,
     handleReset,
+    handleFilterSearchChange,
     difficulties,
     categories,
     filterRef,
@@ -35,6 +36,7 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
         handleConfirm={handleConfirm}
         toggleShowFilter={toggleShowFilter}
         reset={handleReset}
+        handleSearchChange={handleFilterSearchChange}
       />
       <div className='flex gap-3'>
         <div className='p-5 border border-light-gray rounded-lg w-[30rem] space-y-4'>

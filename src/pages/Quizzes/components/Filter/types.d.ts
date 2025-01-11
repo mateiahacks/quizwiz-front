@@ -1,5 +1,6 @@
 import { Category, Difficulty } from '@/types';
 import { SORT_TYPES } from '@/helpers';
+import { ChangeEvent } from 'react';
 
 export type CompletionFilterProps = {
   myQuizzes?: boolean;
@@ -54,6 +55,7 @@ export type SortsProps = {
 
 export type FilterActionProps = {
   handleConfirm: () => void;
-  reset?: () => void;
+  reset: () => void;
   toggleShowFilter: () => void;
+  handleSearchChange: (e: ChangeEvent<HTMLInputElement>) => void;
 };

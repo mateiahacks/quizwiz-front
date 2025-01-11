@@ -6,6 +6,7 @@ import FilterSearch from './FilterSearch';
 const FilterActions: React.FC<FilterActionProps> = ({
   handleConfirm,
   toggleShowFilter,
+  handleSearchChange,
   reset,
 }) => {
   return (
@@ -14,7 +15,7 @@ const FilterActions: React.FC<FilterActionProps> = ({
         className='bg-black text-white w-36'
         onClick={handleConfirm}
       />
-      <FilterSearch placeholder='Search' />
+      <FilterSearch placeholder='Search' onChange={handleSearchChange} />
       <div className='flex items-center gap-5 w-72'>
         <Button
           variant='purple'
