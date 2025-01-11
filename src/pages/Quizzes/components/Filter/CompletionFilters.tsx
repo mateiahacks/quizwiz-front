@@ -1,5 +1,5 @@
 import { Checkbox } from '@/components';
-import { CompletionFilterProps } from './types';
+import { CompletionFilterProps } from '@/types';
 
 const CompletionFilters: React.FC<CompletionFilterProps> = ({
   myQuizzes,

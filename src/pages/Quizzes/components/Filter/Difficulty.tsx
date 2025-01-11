@@ -1,5 +1,5 @@
 import { cn } from '@/helpers';
-import { DifficultyProps } from './types';
+import { DifficultyProps } from '@/types';
 
 const Difficulty: React.FC<DifficultyProps> = ({
   difficulty,

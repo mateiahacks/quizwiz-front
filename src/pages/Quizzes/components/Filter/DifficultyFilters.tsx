@@ -1,5 +1,5 @@
 import Difficulty from './Difficulty';
-import { DifficultyFilterProps } from './types';
+import { DifficultyFilterProps } from '@/types';
 
 const DifficultyFilters: React.FC<DifficultyFilterProps> = ({
   difficulties,

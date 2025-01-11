@@ -1,6 +1,6 @@
 import { DateSortIcon, DiamondIcon, SortArrow } from '@/components';
 import SortOption from './SortOption';
-import { SortsProps } from './types';
+import { SortsProps } from '@/types';
 import { SORT_TYPES } from '@/helpers';
 
 const Sorts: React.FC<SortsProps> = ({ selected, setSelected }) => {

@@ -1,5 +1,5 @@
 import { cn } from '@/helpers';
-import { CategoryProps } from './types';
+import { CategoryProps } from '@/types';
 
 const Category: React.FC<CategoryProps> = ({
   category,

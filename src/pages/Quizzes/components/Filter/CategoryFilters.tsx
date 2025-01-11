@@ -1,5 +1,5 @@
 import Category from './Category';
-import { CategoryFilterProps } from './types';
+import { CategoryFilterProps } from '@/types';
 
 const CategoryFilters: React.FC<CategoryFilterProps> = ({
   categories,

@@ -1,5 +1,5 @@
 import { Button, XIcon } from '@/components';
-import { FilterActionProps } from './types';
+import { FilterActionProps } from '@/types';
 import { FilterButton } from '../FilterButton';
 import FilterSearch from './FilterSearch';
 

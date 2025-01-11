@@ -1,5 +1,5 @@
 import { cn } from '@/helpers';
-import { SortOptionProps } from './types';
+import { SortOptionProps } from '@/types';
 import { Checkmark } from '@/components';
 
 const SortOption: React.FC<SortOptionProps> = ({
