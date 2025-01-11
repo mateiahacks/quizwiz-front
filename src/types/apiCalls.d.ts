@@ -48,7 +48,7 @@ export type Quiz = {
   created_at: string;
   categories: Category[];
   users: User[];
-  questions_sum_points: number;
+  total_points: number;
   difficulty: Difficulty;
 };
 

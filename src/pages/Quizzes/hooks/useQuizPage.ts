@@ -32,7 +32,9 @@ export default function useQuizPage() {
     queryKey: [GET_QUIZZES_QUERY_KEY, filters],
     queryFn: ({ pageParam }) => filterQuizzes({ ...filters, page: pageParam }),
     getNextPageParam: (lastPage) =>
-      lastPage.data.next_page_url ? lastPage.data.current_page + 1 : undefined,
+      lastPage.data.links.next
+        ? lastPage.data.meta.current_page + 1
+        : undefined,
   });
 
   return {

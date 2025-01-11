@@ -39,7 +39,7 @@ const QuizCard: React.FC<QuizCardProps> = ({ quiz }) => {
           {completion_user && (
             <Points
               points={completion_user?.pivot.points}
-              total_points={quiz.questions_sum_points}
+              total_points={quiz.total_points}
             />
           )}
         </div>
