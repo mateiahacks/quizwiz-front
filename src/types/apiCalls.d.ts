@@ -48,11 +48,16 @@ export type Quiz = {
   created_at: string;
   categories: Category[];
   users: User[];
-  questions_sum_points: number;
+  total_points: number;
   difficulty: Difficulty;
 };
 
 export type QuizFilter = {
   'filter[categories]'?: string;
+  'filter[difficulty_id]'?: string;
+  'filter[title]'?: string;
+  'filter[completedByMe]'?: boolean;
+  'filter[notCompletedByMe]'?: boolean;
+  sort?: string;
   page?: number;
 };

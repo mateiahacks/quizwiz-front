@@ -1,17 +1,23 @@
 import { Button, LoadMoreArrow } from '@/components';
-import { CategoryCarousel } from './components';
-import { QuizList } from './components';
+import { CategoryCarousel, Filter, FilterButton, QuizList } from './components';
 import { useQuizPage } from './hooks';
-import { FilterButton } from './components';
 
 const QuizPage = () => {
-  const { categories, quizPages, fetchNextPage, hasNextPage } = useQuizPage();
+  const {
+    categories,
+    quizPages,
+    fetchNextPage,
+    hasNextPage,
+    toggleShowFilter,
+    showFilter,
+  } = useQuizPage();
 
   return (
-    <div className='py-5 px-5 md:px-20 space-y-14 flex flex-col items-center md:block'>
+    <div className='py-5 px-5 md:px-20 space-y-14 flex flex-col items-center md:block relative'>
       <div className='block space-y-5 md:space-y-0 md:flex w-full items-center justify-between'>
+        {showFilter && <Filter toggleShowFilter={toggleShowFilter} />}
         <CategoryCarousel items={categories} />
-        <FilterButton />
+        <FilterButton onClick={toggleShowFilter} />
       </div>
       <QuizList pages={quizPages} />
       {hasNextPage && (

@@ -10,3 +10,11 @@ export const AUTH_ERROR_MESSAGES = {
   EMAIL: 'Email must be in correct format',
   PASSWORD_CONFIRM: "Passwords don't match",
 };
+
+export const SORT_TYPES = {
+  TITLE: 'title',
+  TITLE_REVERSE: '-title',
+  POPULARITY: '-popularity',
+  NEWEST: '-created_at',
+  OLDEST: 'created_at',
+};

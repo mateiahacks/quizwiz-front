@@ -2,7 +2,7 @@ import { AuthContext } from '@/contexts';
 import { useContext, useRef } from 'react';
 import useToggle from './useToggle';
 import { useLocation } from 'react-router-dom';
-import { useQuizFilter } from '@/pages/Quizzes/hooks';
+import { useFilterUrlData } from '@/pages/Quizzes/hooks';
 
 export default function useHeaderState() {
   const [showMenu, toggleShowMenu] = useToggle(false);
@@ -11,7 +11,7 @@ export default function useHeaderState() {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
   const { user } = useContext(AuthContext);
-  const { setFilters } = useQuizFilter();
+  const { setFilters } = useFilterUrlData();
   const lastSearchChange = useRef<NodeJS.Timeout | null>();
 
   const handleSearchChange = () => {

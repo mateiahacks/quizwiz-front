@@ -4,7 +4,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { CarouselProps } from './types';
 import { SliderRightArrow } from '@/components';
 import CategoryCarouselItem from './CategoryCarouselItem';
-import { useQuizFilter } from '@/pages/Quizzes/hooks';
+import { useFilterUrlData } from '@/pages/Quizzes/hooks';
 
 const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
   const settings = {
@@ -15,7 +15,7 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
     slidesToScroll: 1,
   };
 
-  const { categories, setFilters, deleteFilter } = useQuizFilter();
+  const { categories, setFilters, deleteFilter } = useFilterUrlData();
 
   return (
     <div
@@ -37,7 +37,10 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
           <CategoryCarouselItem
             key={item.id}
             item={item}
-            isSelected={categories?.includes(item.id)}
+            isSelected={
+              categories?.length === 1 &&
+              categories.includes(item.id.toString())
+            }
             onClick={() => setFilters({ categories: [item.id] })}
           />
         ))}
