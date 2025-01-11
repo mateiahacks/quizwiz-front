@@ -5,7 +5,7 @@ import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
 import { fetchCategories, fetchDifficulties } from '@/services/quizzes';
 import { ChangeEvent, useRef, useState } from 'react';
 import { Category, Difficulty } from '@/types';
-import { SortType } from '../components/Filter/types';
+import { SortType } from '@/types';
 
 export default function useFilterTempData({
   toggleShowFilter,

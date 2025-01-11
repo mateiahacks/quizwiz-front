@@ -1,4 +1,4 @@
-import { SortType } from '../components/Filter/types';
+import { SortType } from '@/types';
 
 export type FilterArgument = {
   categories?: number[];
