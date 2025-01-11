@@ -45,7 +45,7 @@ export type SortType =
   | SORT_TYPES.POPULARITY
   | SORT_TYPES.NEWEST
   | SORT_TYPES.OLDEST
-  | null;
+  | undefined;
 
 export type SortsProps = {
   selected: SortType;

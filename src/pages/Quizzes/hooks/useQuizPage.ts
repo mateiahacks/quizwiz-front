@@ -11,12 +11,12 @@ export default function useQuizPage() {
   const [showFilter, toggleShowFilter] = useToggle(false);
 
   const filters: QuizFilter = {
-    'filter[categories]': categories,
-    'filter[difficulty_id]': levels,
-    'filter[title]': title,
+    'filter[categories]': categories ?? undefined,
+    'filter[difficulty_id]': levels ?? undefined,
+    'filter[title]': title ?? undefined,
     'filter[completedByMe]': myQuizzes,
     'filter[notCompletedByMe]': notCompleted,
-    sort: sort,
+    sort: sort ?? undefined,
   };
 
   const { data: categoriesResponse } = useQuery({
