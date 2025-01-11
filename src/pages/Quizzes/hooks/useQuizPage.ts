@@ -9,6 +9,7 @@ export default function useQuizPage() {
   const { categories, levels, title, myQuizzes, notCompleted, sort } =
     useFilterUrlData();
   const [showFilter, toggleShowFilter] = useToggle(false);
+  const [showMobileFilter, toggleShowMobileFilter] = useToggle(false);
 
   const filters: QuizFilter = {
     'filter[categories]': categories ?? undefined,
@@ -44,5 +45,7 @@ export default function useQuizPage() {
     hasNextPage,
     showFilter,
     toggleShowFilter,
+    showMobileFilter,
+    toggleShowMobileFilter,
   };
 }

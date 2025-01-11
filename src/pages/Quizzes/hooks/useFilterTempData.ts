@@ -4,7 +4,7 @@ import { useQuery } from 'react-query';
 import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
 import { fetchCategories, fetchDifficulties } from '@/services/quizzes';
 import { ChangeEvent, useRef, useState } from 'react';
-import { Category, Difficulty } from '@/types';
+import { Category, Difficulty, MobileTab } from '@/types';
 import { SortType } from '@/types';
 
 export default function useFilterTempData({
@@ -36,6 +36,8 @@ export default function useFilterTempData({
   const [selectedSort, setSelectedSort] = useState<SortType>(
     storedSort !== null ? storedSort : undefined,
   );
+
+  const [mobileTab, setMobileTab] = useState<MobileTab>('filter');
 
   const { setFilters } = useFilterUrlData();
 
@@ -135,6 +137,8 @@ export default function useFilterTempData({
     setSelectedSort,
     handleReset,
     handleFilterSearchChange,
+    mobileTab,
+    setMobileTab,
     difficulties: levels,
     categories: categories,
     filterRef,
