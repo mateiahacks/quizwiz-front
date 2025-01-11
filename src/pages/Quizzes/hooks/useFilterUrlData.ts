@@ -1,9 +1,10 @@
 import { useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FilterArgument } from './types';
 
 export default function useQuizFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const categories = searchParams.get('categories');
   const levels = searchParams.get('levels');
@@ -46,6 +47,10 @@ export default function useQuizFilter() {
     });
   };
 
+  const resetFilter = () => {
+    navigate({ search: '' });
+  };
+
   return {
     categories,
     levels,
@@ -54,6 +59,7 @@ export default function useQuizFilter() {
     myQuizzes,
     notCompleted,
     deleteFilter,
+    resetFilter,
     setFilters,
   };
 }

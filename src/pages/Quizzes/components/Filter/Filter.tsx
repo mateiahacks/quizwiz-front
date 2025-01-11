@@ -1,9 +1,9 @@
-import { Button } from '@/components';
 import CompletionFilters from './CompletionFilters';
 import { useFilterTempData } from '@/pages/Quizzes/hooks';
 import DifficultyFilters from './DifficultyFilters';
 import CategoryFilters from './CategoryFilters';
 import Sorts from './Sorts';
+import FilterActions from './FilterActions';
 
 const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
   toggleShowFilter,
@@ -20,6 +20,7 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
     selectedSort,
     setSelectedSort,
     handleCategorySelect,
+    handleReset,
     difficulties,
     categories,
     filterRef,
@@ -30,9 +31,11 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
       className='p-5 bg-white absolute right-20 top-20 rounded-xl border space-y-3 min-w-96 shadow-md'
       ref={filterRef}
     >
-      <Button variant='purple' size='sm' onClick={handleConfirm}>
-        Confirm
-      </Button>
+      <FilterActions
+        handleConfirm={handleConfirm}
+        toggleShowFilter={toggleShowFilter}
+        reset={handleReset}
+      />
       <div className='flex gap-3'>
         <div className='p-5 border border-light-gray rounded-lg w-[30rem] space-y-4'>
           <h1 className='text-xs font-bold text-purple mb-3 font-[Inter]'>

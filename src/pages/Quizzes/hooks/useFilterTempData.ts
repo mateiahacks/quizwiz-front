@@ -18,6 +18,7 @@ export default function useFilterTempData({
     levels: storedLevels,
     categories: storedCategories,
     sort: storedSort,
+    resetFilter: resetSearchURL,
   } = useFilterUrlData();
 
   const [myQuizzes, toggleMyQuizzes] = useToggle(
@@ -78,6 +79,19 @@ export default function useFilterTempData({
     });
   };
 
+  const handleReset = () => {
+    if (myQuizzes) {
+      toggleMyQuizzes();
+    }
+    if (notCompleted) {
+      toggleNotCompleted();
+    }
+    setSelectedLevels([]);
+    setSelectedCategories([]);
+    setSelectedSort(undefined);
+    resetSearchURL();
+  };
+
   const handleConfirm = () => {
     setFilters({
       my_quizzes: myQuizzes,
@@ -100,6 +114,7 @@ export default function useFilterTempData({
     selectedCategories,
     selectedSort,
     setSelectedSort,
+    handleReset,
     difficulties: levels,
     categories: categories,
     filterRef,

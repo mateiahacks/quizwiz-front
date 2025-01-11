@@ -51,3 +51,9 @@ export type SortsProps = {
   selected: SortType;
   setSelected: React.Dispatch<React.SetStateAction<SortType>>;
 };
+
+export type FilterActionProps = {
+  handleConfirm: () => void;
+  reset?: () => void;
+  toggleShowFilter: () => void;
+};
