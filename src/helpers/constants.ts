@@ -14,7 +14,7 @@ export const AUTH_ERROR_MESSAGES = {
 export const SORT_TYPES = {
   TITLE: 'title',
   TITLE_REVERSE: '-title',
-  POPULARITY: 'popularity',
-  NEWEST: 'created_at',
-  OLDEST: '-created_at',
+  POPULARITY: '-popularity',
+  NEWEST: '-created_at',
+  OLDEST: 'created_at',
 };
