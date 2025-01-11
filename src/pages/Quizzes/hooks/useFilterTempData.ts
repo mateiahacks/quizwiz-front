@@ -20,15 +20,21 @@ export default function useFilterTempData({
     sort: storedSort,
   } = useFilterUrlData();
 
-  const [myQuizzes, toggleMyQuizzes] = useToggle(storedMyQuizzes);
-  const [notCompleted, toggleNotCompleted] = useToggle(storedNotCompleted);
+  const [myQuizzes, toggleMyQuizzes] = useToggle(
+    storedMyQuizzes ? storedMyQuizzes : false,
+  );
+  const [notCompleted, toggleNotCompleted] = useToggle(
+    storedNotCompleted ? storedNotCompleted : false,
+  );
   const [selectedLevels, setSelectedLevels] = useState<number[]>(
     storedLevels ? storedLevels.split(',').map((e) => Number(e)) : [],
   );
   const [selectedCategories, setSelectedCategories] = useState<number[]>(
     storedCategories ? storedCategories.split(',').map((e) => Number(e)) : [],
   );
-  const [selectedSort, setSelectedSort] = useState<SortType>(storedSort);
+  const [selectedSort, setSelectedSort] = useState<SortType>(
+    storedSort !== null ? storedSort : undefined,
+  );
 
   const { setFilters } = useFilterUrlData();
 
