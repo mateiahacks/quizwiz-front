@@ -7,7 +7,7 @@ import { ConfigContextProvider } from '@/contexts';
 const DefaultLayout: React.FC<DefaultLayoutProps> = ({ children }) => {
   return (
     <ConfigContextProvider>
-      <main className='w-full flex flex-col min-h-screen justify-between'>
+      <main className='w-full flex flex-col min-h-screen justify-between overflow-hidden'>
         <div>
           <Header />
           {children}

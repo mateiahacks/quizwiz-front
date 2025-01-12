@@ -48,6 +48,8 @@ export type SortType =
   | SORT_TYPES.OLDEST
   | undefined;
 
+export type MobileTab = 'filter' | 'sort';
+
 export type SortsProps = {
   selected: SortType;
   setSelected: React.Dispatch<React.SetStateAction<SortType>>;

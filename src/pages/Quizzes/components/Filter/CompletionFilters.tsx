@@ -8,7 +8,7 @@ const CompletionFilters: React.FC<CompletionFilterProps> = ({
   toggleNotCompleted,
 }) => {
   return (
-    <div className='space-y-3 border-b border-light-gray pb-4'>
+    <div className='space-y-7 sm:space-y-3 border-b border-light-gray pb-4'>
       <Checkbox
         label='My quizzes'
         isChecked={myQuizzes}

@@ -7,7 +7,7 @@ const DifficultyFilters: React.FC<DifficultyFilterProps> = ({
   selected,
 }) => {
   return (
-    <div className='space-y-3 border-b border-light-gray pb-4'>
+    <div className='space-y-6 sm:space-y-3 border-b border-light-gray pb-4'>
       <h2 className='text-xs font-bold font-[Inter]'>Levels</h2>
       <div className='flex flex-wrap items-center gap-2'>
         {difficulties.map((difficulty) => (

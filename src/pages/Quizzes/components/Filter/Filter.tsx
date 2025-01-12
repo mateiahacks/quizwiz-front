@@ -29,7 +29,7 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
 
   return (
     <div
-      className='p-5 bg-white absolute right-20 top-20 rounded-xl border space-y-3 min-w-96 shadow-md'
+      className='hidden md:block p-5 bg-white absolute right-20 top-20 rounded-xl border space-y-3 min-w-96 shadow-md'
       ref={filterRef}
     >
       <FilterActions
