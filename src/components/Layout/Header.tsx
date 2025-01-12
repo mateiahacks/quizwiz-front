@@ -22,7 +22,7 @@ function Header() {
   } = useHeaderState();
 
   return (
-    <div className='w-full flex items-center justify-between bg-white border-b border-[#F2F4F7] h-20 px-5 md:px-20 relative'>
+    <div className='w-full flex items-center justify-between bg-white border-b border-[#F2F4F7] h-20 px-5 md:px-20 fixed z-30'>
       <div className='flex items-center gap-16'>
         <Link to={'/'}>
           <img
