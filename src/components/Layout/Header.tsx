@@ -6,6 +6,7 @@ import { useHeaderState } from '@/hooks';
 import ProfilePopup from './ProfilePopup';
 import { SearchInput } from '@/components';
 import { FakeSearchInput } from '@/components';
+import { cn } from '@/helpers';
 
 function Header() {
   const {
@@ -17,12 +18,18 @@ function Header() {
     toggleShowSearch,
     user,
     isActive,
+    isAuth,
     handleSearchChange,
     searchInputRef,
   } = useHeaderState();
 
   return (
-    <div className='w-full flex items-center justify-between bg-white border-b border-[#F2F4F7] h-20 px-5 md:px-20 fixed z-30'>
+    <div
+      className={cn(
+        'w-full flex items-center justify-between border-b border-[#F2F4F7] h-20 px-5 md:px-20 fixed z-20',
+        !isAuth && 'bg-white',
+      )}
+    >
       <div className='flex items-center gap-16'>
         <Link to={'/'}>
           <img

@@ -7,10 +7,11 @@ import {
   LandingPage,
   ForgotPassword,
   ResetPassword,
+  QuizInnerPage,
 } from './pages';
 import App from './App';
 import { Page500 } from './pages';
-import { QuizPage } from './pages/Quizzes';
+import { QuizPage } from './pages';
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
           {
             path: '/quizzes',
             element: <QuizPage />,
+          },
+          {
+            path: '/quiz/:id',
+            element: <QuizInnerPage />,
           },
           {
             path: '/500',

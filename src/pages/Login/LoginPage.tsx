@@ -10,7 +10,11 @@ function LoginPage() {
       <div className='block md:hidden blur-sm' onClick={() => navigate('/')}>
         <div className='absolute w-full h-full bg-black opacity-15 z-0'></div>
         <DefaultLayout>
-          <img src='/assets/logo-big.png' alt='logo-big' className='m-auto' />
+          <img
+            src='/assets/logo-big.png'
+            alt='logo-big'
+            className='m-auto mt-14'
+          />
         </DefaultLayout>
       </div>
       <MobileFormLayout>

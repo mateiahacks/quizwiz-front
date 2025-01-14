@@ -21,6 +21,7 @@ input:focus {
   background-color: rgba(148, 148, 148, 0.4);
   backdrop-filter: blur(4px);
   position: fixed;
+  z-index: 100;
   top: 0;
   left: 0;
   width: 100%;
