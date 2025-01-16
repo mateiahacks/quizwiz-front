@@ -1,11 +1,22 @@
-import { useParams } from 'react-router-dom';
+import { BackLink } from '@/components';
+import { QuizInfo } from './components';
+import useQuizInfoPage from './hooks/useQuizInfoPage';
 
 const QuizInnerPage = () => {
-  const { id } = useParams();
+  const { quiz } = useQuizInfoPage();
+
+  if (!quiz) {
+    return <p>...Loading</p>;
+  }
 
   return (
-    <div className='px-20 mt-20'>
-      <h1>Quiz with id {id}</h1>
+    <div className='px-20 mt-20 space-y-7'>
+      <div className='w-full mt-28'>
+        <BackLink className='static' />
+      </div>
+      <div className='flex flex-col'>
+        <QuizInfo quiz={quiz} />
+      </div>
     </div>
   );
 };

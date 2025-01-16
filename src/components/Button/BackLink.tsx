@@ -7,7 +7,7 @@ const BackLink: React.FC<{ className?: string }> = ({ className }) => {
 
   return (
     <div
-      onClick={() => navigate('/')}
+      onClick={() => navigate(-1)}
       className={cn(
         'z-50 absolute top-8 left-16 items-center gap-4 text-[#667085] text-md cursor-pointer hidden md:flex',
         className,
