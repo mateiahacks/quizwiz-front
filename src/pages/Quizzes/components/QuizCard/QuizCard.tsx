@@ -6,15 +6,20 @@ import TotalTime from './TotalTime';
 import TotalUsers from './TotalUsers';
 import Difficulty from './Difficulty';
 import Points from './Points';
-import { storageUrl } from '@/helpers';
+import { cn, storageUrl } from '@/helpers';
 
-const QuizCard: React.FC<QuizCardProps> = ({ quiz }) => {
+const QuizCard: React.FC<QuizCardProps & { className?: string }> = ({
+  quiz,
+  className,
+}) => {
   const { user } = useContext(AuthContext);
 
   const completion_user = quiz.users.find((u) => u.id === user?.id);
 
   return (
-    <div className='w-[23rem] p-5 space-y-6 shadow-lg rounded-lg'>
+    <div
+      className={cn('w-[23rem] p-5 space-y-6 shadow-lg rounded-lg', className)}
+    >
       <img
         src={
           quiz.image ? storageUrl(quiz.image) : 'https://placehold.co/300x250'

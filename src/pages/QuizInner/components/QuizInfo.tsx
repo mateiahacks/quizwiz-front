@@ -16,12 +16,12 @@ const QuizInfo: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
   const { user } = useContext(AuthContext);
 
   return (
-    <section className='flex flex-col md:flex-row gap-10'>
-      <div className='max-w-[40rem] flex flex-col gap-7'>
+    <section className='flex justify-between flex-col md:flex-row gap-10 md:w-2/3'>
+      <div className='flex flex-col gap-7'>
         <Categories items={quiz.categories} className='flex md:hidden' />
         <h1 className='font-bold text-4xl'>{quiz.title}</h1>
         <Categories items={quiz.categories} className='hidden md:flex' />
-        <p className='text-regular-gray'>{quiz.description}</p>
+        <p className='text-regular-gray text-sm'>{quiz.description}</p>
         <div className='block md:hidden'>
           <img
             src={
@@ -70,7 +70,7 @@ const QuizInfo: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
               : 'https://placehold.co/300x250'
           }
           alt={`quiz ${quiz.id} image`}
-          className='rounded-3xl h-80 w-80 object-center object-cover'
+          className='rounded-3xl h-80 max-w-80 object-center object-cover'
         />
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { BackLink, Loader } from '@/components';
 import { QuizInfo } from './components';
 import useQuizInfoPage from './hooks/useQuizInfoPage';
+import SimilarQuizzes from './components/SimilarQuizzes';
 
 const QuizInnerPage = () => {
   const { quiz } = useQuizInfoPage();
@@ -14,8 +15,9 @@ const QuizInnerPage = () => {
       <div className='hidden md:block w-full mt-28'>
         <BackLink className='static' />
       </div>
-      <div className='flex flex-col'>
+      <div className='flex flex-col justify-between md:flex-row gap-24'>
         <QuizInfo quiz={quiz} />
+        <SimilarQuizzes currentQuiz={quiz} />
       </div>
     </div>
   );
