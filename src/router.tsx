@@ -12,6 +12,7 @@ import {
 import App from './App';
 import { Page500 } from './pages';
 import { QuizPage } from './pages';
+import Page404 from './pages/Error/Page404';
 
 const router = createBrowserRouter([
   {
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
           {
             path: '/500',
             element: <Page500 />,
+          },
+          {
+            path: '/404',
+            element: <Page404 />,
           },
         ],
       },
