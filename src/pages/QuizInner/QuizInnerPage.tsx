@@ -1,7 +1,6 @@
 import { BackLink, Loader } from '@/components';
-import { QuizInfo } from './components';
-import useQuizInfoPage from './hooks/useQuizInfoPage';
-import SimilarQuizzes from './components/SimilarQuizzes';
+import { QuizInfo, SimilarQuizzes } from './components';
+import { useQuizInfoPage } from './hooks';
 
 const QuizInnerPage = () => {
   const { quiz } = useQuizInfoPage();
