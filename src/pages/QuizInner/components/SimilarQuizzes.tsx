@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 const SimilarQuizzes: React.FC<{ currentQuiz: Quiz }> = ({ currentQuiz }) => {
   const filters: QuizFilter = {
     'filter[categories]': currentQuiz.categories.map((e) => e.id).join(','),
-    'filter[completedByMe]': false,
+    'filter[notCompletedByMe]': true,
   };
 
   const { data: response } = useQuery({
