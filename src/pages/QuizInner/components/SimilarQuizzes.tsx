@@ -16,32 +16,26 @@ const SimilarQuizzes: React.FC<{ currentQuiz: Quiz }> = ({ currentQuiz }) => {
     queryFn: () => filterQuizzes(filters),
   });
 
-  if (!response) {
-    return null;
-  }
-
-  if (currentQuiz.categories.length === 0) {
-    return null;
-  }
-
   const quizzesWithoutCurrent = response?.data.data.filter(
     (quiz: Quiz) => quiz.id !== currentQuiz.id,
   ) as Quiz[];
 
   return (
-    <div className='space-y-5 h-[50rem] overflow-y-auto md:w-1/3'>
-      <p className='block md:hidden text-xs text-regular-gray font-bold mb-5'>
-        Similar quizzes
-      </p>
-      {quizzesWithoutCurrent.map((quiz) => (
-        <Link to={`/quiz/${quiz.id}`} key={quiz.id}>
-          <QuizCard
-            quiz={quiz}
-            className='border border-light-gray shadow-none bg-[#F8F8F9]'
-          />
-        </Link>
-      ))}
-    </div>
+    currentQuiz.categories.length !== 0 && (
+      <div className='space-y-5 h-[50rem] overflow-y-auto md:w-1/3'>
+        <p className='block md:hidden text-xs text-regular-gray font-bold mb-5'>
+          Similar quizzes
+        </p>
+        {quizzesWithoutCurrent?.map((quiz) => (
+          <Link to={`/quiz/${quiz.id}`} key={quiz.id}>
+            <QuizCard
+              quiz={quiz}
+              className='border border-light-gray shadow-none bg-[#F8F8F9]'
+            />
+          </Link>
+        ))}
+      </div>
+    )
   );
 };
 

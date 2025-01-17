@@ -19,5 +19,6 @@ export const filterQuizzes = async (
 };
 
 export const fetchQuiz = async (id: number): Promise<AxiosResponse<Quiz>> => {
-  return await axios.get(`/api/quizzes/${id}`).then((res) => res.data);
+  const response = await axios.get(`/api/quizzes/${id}`);
+  return response.data;
 };
