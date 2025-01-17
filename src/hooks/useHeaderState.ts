@@ -32,6 +32,11 @@ export default function useHeaderState() {
     showSearch,
     toggleShowSearch,
     isActive: (path: string) => location.pathname === path,
+    isAuth:
+      location.pathname === '/login' ||
+      location.pathname === '/register' ||
+      location.pathname === '/forgot-password' ||
+      location.pathname === '/reset-password',
     user,
     searchInputRef,
     handleSearchChange,

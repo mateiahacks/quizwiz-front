@@ -16,7 +16,7 @@ const QuizPage = () => {
   } = useQuizPage();
 
   return (
-    <div className='py-5 px-5 md:px-20 space-y-14 flex flex-col items-center md:block relative'>
+    <div className='py-5 px-5 md:px-20 space-y-14 flex flex-col items-center md:block relative mt-20'>
       <div className='block space-y-5 md:space-y-0 md:flex w-full items-center justify-between'>
         {showFilter && <Filter toggleShowFilter={toggleShowFilter} />}
         {showMobileFilter && (

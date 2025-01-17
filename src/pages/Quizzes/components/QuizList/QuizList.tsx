@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { QuizCard } from '../QuizCard';
 
 const QuizList: React.FC<Props> = ({ pages }) => {
@@ -7,7 +8,9 @@ const QuizList: React.FC<Props> = ({ pages }) => {
         .map((page) => page.data.data)
         .flat()
         .map((quiz) => (
-          <QuizCard key={quiz.id} quiz={quiz} />
+          <Link to={`/quiz/${quiz.id}`} key={quiz.id}>
+            <QuizCard quiz={quiz} />
+          </Link>
         ))}
     </div>
   );

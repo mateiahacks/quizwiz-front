@@ -5,7 +5,7 @@ function LandingPage() {
   const { quiz_count, category_count } = useContext(ConfigContext);
 
   return (
-    <section className='relative overflow-hidden'>
+    <section className='relative overflow-hidden mt-20'>
       <div className='relative overflow-hidden p-12 md:p-24 text-medium-gray space-y-10 h-[37.5rem] md:h-auto'>
         <img
           src='/assets/logo-large.svg'

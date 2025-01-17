@@ -17,6 +17,19 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
 
   const { categories, setFilters, deleteFilter } = useFilterUrlData();
 
+  if (items.length === 0) {
+    return (
+      <CategoryCarouselItem
+        item={{
+          id: 0,
+          name: 'All Quizzes',
+        }}
+        isSelected={!categories}
+        onClick={() => deleteFilter('categories')}
+      />
+    );
+  }
+
   return (
     <div
       style={{

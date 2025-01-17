@@ -5,3 +5,5 @@ export * from './Verify';
 export * from './Error';
 export * from './ForgotPassword';
 export * from './ResetPassword';
+export * from './Quizzes';
+export * from './QuizInner';

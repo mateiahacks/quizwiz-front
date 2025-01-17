@@ -45,6 +45,8 @@ export type Quiz = {
   difficulty_id: number;
   total_time: number;
   instructions: string;
+  description: string;
+  question_count: number;
   created_at: string;
   categories: Category[];
   users: User[];
