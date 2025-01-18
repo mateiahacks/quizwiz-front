@@ -46,12 +46,27 @@ export type Quiz = {
   total_time: number;
   instructions: string;
   description: string;
-  question_count: number;
+  questions: Question[];
   created_at: string;
   categories: Category[];
   users: User[];
   total_points: number;
   difficulty: Difficulty;
+};
+
+export type Question = {
+  id: number;
+  quiz_id: number;
+  content: string;
+  points: number;
+  answers: Answer[];
+};
+
+export type Answer = {
+  id: number;
+  question_id: number;
+  content: string;
+  is_correct: boolean;
 };
 
 export type QuizFilter = {
