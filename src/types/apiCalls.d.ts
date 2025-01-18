@@ -59,6 +59,7 @@ export type Question = {
   quiz_id: number;
   content: string;
   points: number;
+  correct_answer_count: number;
   answers: Answer[];
 };
 
