@@ -1,5 +1,6 @@
 import { QuestionProps } from '@/types';
 import Answer from './Answer';
+import InfoMessage from './InfoMessage';
 
 const Question: React.FC<QuestionProps> = ({
   question,
@@ -16,6 +17,11 @@ const Question: React.FC<QuestionProps> = ({
         </p>
       </div>
       <h1 className='font-bold text-xl font-[Inter]'>{question.content}</h1>
+      {question.correct_answer_count > 1 && (
+        <InfoMessage
+          text={`You can select ${question.correct_answer_count} answers from this question.`}
+        />
+      )}
       <div className='space-y-5'>
         {question.answers.map((answer) => (
           <Answer
