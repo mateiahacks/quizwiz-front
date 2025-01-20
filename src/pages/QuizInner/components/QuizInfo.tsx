@@ -9,13 +9,12 @@ import {
   ClockIcon,
   Button,
 } from '@/components';
-import { useContext } from 'react';
-import { AuthContext } from '@/contexts';
 import { Link } from 'react-router-dom';
 
-const QuizInfo: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
-  const { user } = useContext(AuthContext);
-
+const QuizInfo: React.FC<{ quiz: Quiz; canStartQuiz: boolean }> = ({
+  quiz,
+  canStartQuiz,
+}) => {
   return (
     <section className='flex justify-between flex-col md:flex-row gap-10 md:w-2/3'>
       <div className='flex flex-col gap-7'>
@@ -52,7 +51,7 @@ const QuizInfo: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
             label={`${(quiz.total_time / 60).toFixed()}m`}
           />
         </div>
-        {user && (
+        {canStartQuiz && (
           <Link to={`/quiz-fill-up/${quiz.id}`}>
             <Button className=' md:w-96 mt-5 h-14' variant='purple'>
               Start quizz

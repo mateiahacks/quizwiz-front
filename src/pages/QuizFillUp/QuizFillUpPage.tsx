@@ -1,10 +1,21 @@
 import { Navigate } from 'react-router-dom';
 import { useQuizFillUp } from './hooks';
-import { Question, QuizFillUpHeading, SubmitTimer } from './components';
+import {
+  Question,
+  QuizFillUpHeading,
+  SubmitTimer,
+  ResultModal,
+} from './components';
 
 const QuizFillUpPage = () => {
-  const { quiz, canFill, handleAnswerSelect, isAnswerSelected } =
-    useQuizFillUp();
+  const {
+    quiz,
+    canFill,
+    handleAnswerSelect,
+    isAnswerSelected,
+    showResultModal,
+    handleSubmit,
+  } = useQuizFillUp();
 
   if (!canFill) {
     return <Navigate to={'/'} />;
@@ -24,7 +35,11 @@ const QuizFillUpPage = () => {
           />
         ))}
       </div>
-      <SubmitTimer />
+      <SubmitTimer
+        totalTimeInSeconds={quiz.total_time}
+        handleSubmit={handleSubmit}
+      />
+      <ResultModal isOpen={showResultModal} toggleIsOpen={() => {}} />
     </div>
   );
 };

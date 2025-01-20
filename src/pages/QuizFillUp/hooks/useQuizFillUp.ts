@@ -1,5 +1,6 @@
 import { GET_QUIZ_QUERY_KEY } from '@/config';
 import { AuthContext } from '@/contexts';
+import { useToggle } from '@/hooks';
 import { FilledQuestion, Question, Quiz } from '@/types';
 import { useContext, useState } from 'react';
 import { useQueryClient } from 'react-query';
@@ -11,6 +12,11 @@ export default function useQuizFillUp() {
   const { id } = useParams();
 
   const [filledQuestions, setFilledQuestions] = useState<FilledQuestion[]>([]);
+  const [showResultModal, toggleShowResultModal] = useToggle(false);
+
+  const handleSubmit = () => {
+    toggleShowResultModal();
+  };
 
   const handleAnswerSelect = (question: Question, answerId: number) => {
     setFilledQuestions((prev) => {
@@ -64,5 +70,7 @@ export default function useQuizFillUp() {
     filledQuestions: filledQuestions,
     handleAnswerSelect,
     isAnswerSelected,
+    showResultModal,
+    handleSubmit,
   };
 }

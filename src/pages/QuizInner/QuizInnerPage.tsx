@@ -3,7 +3,7 @@ import { QuizInfo, SimilarQuizzes } from './components';
 import { useQuizInfoPage } from './hooks';
 
 const QuizInnerPage = () => {
-  const { quiz } = useQuizInfoPage();
+  const { quiz, canStartQuiz } = useQuizInfoPage();
 
   return (
     quiz && (
@@ -12,7 +12,7 @@ const QuizInnerPage = () => {
           <BackLink className='static' />
         </div>
         <div className='flex flex-col justify-between md:flex-row gap-24'>
-          <QuizInfo quiz={quiz} />
+          <QuizInfo quiz={quiz} canStartQuiz={canStartQuiz ?? false} />
           <SimilarQuizzes currentQuiz={quiz} />
         </div>
       </div>
