@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom';
 import { useQuizFillUp } from './hooks';
-import { Question, QuizFillUpHeading } from './components';
+import { Question, QuizFillUpHeading, SubmitTimer } from './components';
 
 const QuizFillUpPage = () => {
   const { quiz, canFill, handleAnswerSelect, isAnswerSelected } =
@@ -24,6 +24,7 @@ const QuizFillUpPage = () => {
           />
         ))}
       </div>
+      <SubmitTimer />
     </div>
   );
 };
