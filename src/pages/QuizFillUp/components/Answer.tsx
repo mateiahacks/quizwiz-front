@@ -17,7 +17,7 @@ const Answer: React.FC<AnswerProps> = ({
     >
       <p
         className={cn(
-          'font-[Inter] text-text-color text-sm font-normal z-20',
+          'font-[Inter] text-dark-gray text-sm font-normal z-20',
           isAnswerSelected && 'text-purple font-medium',
         )}
       >

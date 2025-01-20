@@ -32,16 +32,18 @@ export default function useQuizFillUp() {
               ),
             };
           }
-          if (question.correct_answer_count === 1) {
-            return { ...q, selected_answers: [answerId] };
+
+          switch (question.correct_answer_count) {
+            case 1:
+              return { ...q, selected_answers: [answerId] };
+            case q.selected_answers.length:
+              return q;
+            default:
+              return {
+                ...q,
+                selected_answers: [...q.selected_answers, answerId],
+              };
           }
-          if (q.selected_answers.length === question.correct_answer_count) {
-            return q;
-          }
-          return {
-            ...q,
-            selected_answers: [...q.selected_answers, answerId],
-          };
         }
         return q;
       });
