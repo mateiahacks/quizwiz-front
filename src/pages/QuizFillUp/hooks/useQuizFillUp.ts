@@ -15,12 +15,9 @@ export default function useQuizFillUp() {
   const [filledQuestions, setFilledQuestions] = useState<FilledQuestion[]>([]);
   const [showResultModal, toggleShowResultModal] = useToggle(false);
 
-  const { mutate } = useMutation({
+  const { mutate, data: resultsResponse } = useMutation({
     mutationFn: () =>
       submitQuiz({ filledQuestions: filledQuestions, quiz_id: Number(id) }),
-    onSuccess: (res) => {
-      console.log(res);
-    },
   });
 
   const handleSubmit = () => {
@@ -78,9 +75,11 @@ export default function useQuizFillUp() {
     quiz: quiz?.data,
     canFill: user && quiz,
     filledQuestions: filledQuestions,
+    results: resultsResponse?.data,
     handleAnswerSelect,
     isAnswerSelected,
     showResultModal,
+    toggleShowResultModal,
     handleSubmit,
   };
 }

@@ -9,7 +9,9 @@ const QuizFillUpPage = () => {
     handleAnswerSelect,
     isAnswerSelected,
     showResultModal,
+    toggleShowResultModal,
     handleSubmit,
+    results,
   } = useQuizFillUp();
 
   if (!canFill) {
@@ -34,6 +36,9 @@ const QuizFillUpPage = () => {
         totalTimeInSeconds={quiz.total_time}
         handleSubmit={handleSubmit}
         showResultModal={showResultModal}
+        toggleShowResultModal={toggleShowResultModal}
+        quiz={quiz}
+        results={results}
       />
     </div>
   );

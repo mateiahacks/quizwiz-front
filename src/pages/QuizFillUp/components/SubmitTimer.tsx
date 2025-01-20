@@ -1,15 +1,18 @@
 import { Button } from '@/components';
 import { TimerProps } from '@/types';
-import moment from 'moment';
 import { useTimer } from 'react-timer-hook';
+import moment from 'moment';
 import ResultModal from './ResultModal';
 
 const SubmitTimer: React.FC<TimerProps> = ({
   totalTimeInSeconds,
   handleSubmit,
   showResultModal,
+  toggleShowResultModal,
+  quiz,
+  results,
 }) => {
-  const { minutes, seconds, pause } = useTimer({
+  const { minutes, seconds, pause, totalSeconds } = useTimer({
     expiryTimestamp: moment()
       .add(totalTimeInSeconds * 1000)
       .toDate(),
@@ -42,7 +45,13 @@ const SubmitTimer: React.FC<TimerProps> = ({
       >
         Submit
       </Button>
-      <ResultModal isOpen={showResultModal} toggleIsOpen={() => {}} />
+      <ResultModal
+        isOpen={showResultModal}
+        toggleIsOpen={toggleShowResultModal}
+        quiz={quiz}
+        time={totalTimeInSeconds - totalSeconds}
+        results={results}
+      />
     </div>
   );
 };
