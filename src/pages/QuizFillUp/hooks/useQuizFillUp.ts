@@ -1,9 +1,10 @@
 import { GET_QUIZ_QUERY_KEY } from '@/config';
 import { AuthContext } from '@/contexts';
 import { useToggle } from '@/hooks';
+import { submitQuiz } from '@/services/quizzes';
 import { FilledQuestion, Question, Quiz } from '@/types';
 import { useContext, useState } from 'react';
-import { useQueryClient } from 'react-query';
+import { useMutation, useQueryClient } from 'react-query';
 import { useParams } from 'react-router-dom';
 
 export default function useQuizFillUp() {
@@ -14,8 +15,17 @@ export default function useQuizFillUp() {
   const [filledQuestions, setFilledQuestions] = useState<FilledQuestion[]>([]);
   const [showResultModal, toggleShowResultModal] = useToggle(false);
 
+  const { mutate } = useMutation({
+    mutationFn: () =>
+      submitQuiz({ filledQuestions: filledQuestions, quiz_id: Number(id) }),
+    onSuccess: (res) => {
+      console.log(res);
+    },
+  });
+
   const handleSubmit = () => {
     toggleShowResultModal();
+    mutate();
   };
 
   const handleAnswerSelect = (question: Question, answerId: number) => {

@@ -22,3 +22,9 @@ export type FilledQuestion = {
   question_id: number;
   selected_answers: number[];
 };
+
+export type TimerProps = {
+  totalTimeInSeconds: number;
+  handleSubmit: () => void;
+  showResultModal: boolean;
+};
