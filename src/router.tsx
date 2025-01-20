@@ -8,6 +8,7 @@ import {
   ForgotPassword,
   ResetPassword,
   QuizInnerPage,
+  QuizFillUpPage,
 } from './pages';
 import App from './App';
 import { Page500 } from './pages';
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
             element: <ResetPassword />,
           },
         ],
+      },
+      {
+        path: '/quiz-fill-up/:id',
+        element: <QuizFillUpPage />,
       },
       {
         path: '/verify',

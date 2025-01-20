@@ -11,6 +11,7 @@ import {
 } from '@/components';
 import { useContext } from 'react';
 import { AuthContext } from '@/contexts';
+import { Link } from 'react-router-dom';
 
 const QuizInfo: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
   const { user } = useContext(AuthContext);
@@ -36,7 +37,7 @@ const QuizInfo: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
         <div className='flex flex-col md:flex-row gap-7 mt-8'>
           <Attribute
             Icon={<HashtagIcon className='w-5' />}
-            label={`${quiz.question_count} Questions`}
+            label={`${quiz.questions.length} Questions`}
           />
           <Attribute
             Icon={<BookIcon className='w-5' />}
@@ -52,9 +53,11 @@ const QuizInfo: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
           />
         </div>
         {user && (
-          <Button className=' md:w-96 mt-5 h-14' variant='purple'>
-            Start quizz
-          </Button>
+          <Link to={`/quiz-fill-up/${quiz.id}`}>
+            <Button className=' md:w-96 mt-5 h-14' variant='purple'>
+              Start quizz
+            </Button>
+          </Link>
         )}
 
         <div className='space-y-4 my-12'>

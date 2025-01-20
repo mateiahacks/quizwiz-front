@@ -7,3 +7,4 @@ export * from './ForgotPassword';
 export * from './ResetPassword';
 export * from './Quizzes';
 export * from './QuizInner';
+export * from './QuizFillUp';
