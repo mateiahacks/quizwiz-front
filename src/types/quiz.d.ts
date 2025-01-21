@@ -34,6 +34,7 @@ export type TimerProps = {
   handleSubmit: () => void;
   showResultModal: boolean;
   toggleShowResultModal: () => void;
+  filledQuestions: FilledQuestion[];
   quiz: Quiz;
   results: Result;
 };

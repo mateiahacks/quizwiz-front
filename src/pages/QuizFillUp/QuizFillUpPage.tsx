@@ -11,6 +11,7 @@ const QuizFillUpPage = () => {
     showResultModal,
     toggleShowResultModal,
     handleSubmit,
+    filledQuestions,
     results,
   } = useQuizFillUp();
 
@@ -19,9 +20,9 @@ const QuizFillUpPage = () => {
   }
 
   return (
-    <div className='px-8 md:px-20 pt-14 flex flex-col mb-20'>
+    <div className='px-8 md:px-20 pt-14 flex flex-col mb-20 mt-40 md:mt-auto'>
       <QuizFillUpHeading quiz={quiz} />
-      <div className='flex flex-col gap-16 w-2/3 mt-20'>
+      <div className='flex flex-col gap-16 w-full md:w-2/3 mt-20'>
         {quiz.questions.map((question, i) => (
           <Question
             key={question.id}
@@ -38,6 +39,7 @@ const QuizFillUpPage = () => {
         showResultModal={showResultModal}
         toggleShowResultModal={toggleShowResultModal}
         quiz={quiz}
+        filledQuestions={filledQuestions}
         results={results}
       />
     </div>
