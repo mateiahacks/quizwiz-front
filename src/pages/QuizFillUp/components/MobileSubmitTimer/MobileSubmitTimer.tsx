@@ -6,18 +6,7 @@ import {
   RocketIcon,
 } from '@/components';
 import { TimerProps } from '@/types';
-
-const TimerInfoContainer: React.FC<{
-  label: string;
-  children: React.ReactNode;
-}> = ({ label, children }) => {
-  return (
-    <div className='h-16 space-y-1 px-3 py-2 border border-light-gray rounded-lg bg-[#F8F8F9]'>
-      <h1 className='text-sm font-bold'>{label}</h1>
-      <div className='flex gap-4 font-[Inter]'>{children}</div>
-    </div>
-  );
-};
+import { TimerInfoContainer } from '../TimerInfoContainer';
 
 const MobileSubmitTimer: React.FC<
   TimerProps & {
@@ -48,12 +37,12 @@ const MobileSubmitTimer: React.FC<
       </div>
       <div className='w-1/3 space-y-3'>
         <TimerInfoContainer label='Questions'>
-          <p className='font-[Inter] text-green-500 font-bold'>
+          <p className='font-inter text-green-500 font-bold'>
             {filledQuestions.length} / {quiz.questions.length}
           </p>
         </TimerInfoContainer>
         <TimerInfoContainer label='Questions'>
-          <p className='text-xl font-semibold -mt-1 font-[Inter] text-dark-gray'>
+          <p className='text-xl font-semibold -mt-1 font-inter text-dark-gray'>
             {minutes} : {seconds}
           </p>
         </TimerInfoContainer>

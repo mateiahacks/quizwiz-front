@@ -2,8 +2,8 @@ import { Button } from '@/components';
 import { TimerProps } from '@/types';
 import { useTimer } from 'react-timer-hook';
 import moment from 'moment';
-import ResultModal from './ResultModal';
-import MobileSubmitTimer from './MobileSubmitTimer';
+import ResultModal from '../ResultModal';
+import { MobileSubmitTimer } from '../MobileSubmitTimer';
 
 const SubmitTimer: React.FC<TimerProps> = ({
   totalTimeInSeconds,
@@ -28,13 +28,13 @@ const SubmitTimer: React.FC<TimerProps> = ({
           Timer
         </div>
         <div className='flex gap-5 border-b border-light-gray justify-center py-5'>
-          <h1 className='font-[Inter] text-5xl text-dark-gray font-medium'>
+          <h1 className='font-inter text-5xl text-dark-gray font-medium'>
             {minutes}
           </h1>
-          <h1 className='font-[Inter] text-5xl text-dark-gray font-medium -mt-1'>
+          <h1 className='font-inter text-5xl text-dark-gray font-medium -mt-1'>
             :
           </h1>
-          <h1 className='font-[Inter] text-5xl text-dark-gray font-medium'>
+          <h1 className='font-inter text-5xl text-dark-gray font-medium'>
             {seconds}
           </h1>
         </div>
