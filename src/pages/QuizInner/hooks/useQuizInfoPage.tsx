@@ -18,7 +18,8 @@ export default function useQuizInfoPage() {
   return {
     quiz: response?.data,
     canStartQuiz:
-      user && !response?.data.users.map((e) => e.id).includes(user.id),
+      user?.email_verified_at &&
+      !response?.data.users.map((e) => e.id).includes(user.id),
     isLoading: isFetching,
   };
 }

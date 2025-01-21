@@ -73,7 +73,7 @@ export default function useQuizFillUp() {
 
   return {
     quiz: quiz?.data,
-    canFill: user && quiz,
+    canFill: user?.email_verified_at && quiz,
     filledQuestions: filledQuestions,
     results: resultsResponse?.data,
     handleAnswerSelect,
