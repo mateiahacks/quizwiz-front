@@ -1,4 +1,4 @@
-import { Answer, Question } from './apiCalls';
+import { Answer, Question, Quiz } from './apiCalls';
 
 export type QuizAttributeProps = {
   Icon: React.ReactNode;
@@ -21,4 +21,20 @@ export type AnswerProps = {
 export type FilledQuestion = {
   question_id: number;
   selected_answers: number[];
+};
+
+export type Result = {
+  correct: number;
+  wrong: number;
+  total_poinst: number;
+};
+
+export type TimerProps = {
+  totalTimeInSeconds: number;
+  handleSubmit: () => void;
+  showResultModal: boolean;
+  toggleShowResultModal: () => void;
+  filledQuestions: FilledQuestion[];
+  quiz: Quiz;
+  results: Result;
 };

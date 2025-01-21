@@ -6,8 +6,8 @@ import Categories from './Categories';
 const QuizFillUpHeading: React.FC<{ quiz: Quiz }> = ({ quiz }) => {
   return (
     <div className='flex flex-col items-center'>
-      <h1 className='text-3xl font-bold'>{quiz.title}</h1>
-      <div className='flex flex-col md:flex-row gap-9 mt-8'>
+      <h1 className='text-3xl font-bold text-center'>{quiz.title}</h1>
+      <div className='flex flex-wrap justify-center md:justify-normal gap-9 mt-8'>
         <Categories items={quiz.categories} />
         <Attribute
           Icon={<HashtagIcon className='w-5' />}

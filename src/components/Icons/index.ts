@@ -26,3 +26,4 @@ export { default as ClockIcon } from './ClockIcon';
 export { default as NotFoundErrorIcon } from './NotFoundErrorIcon';
 export { default as PinIcon } from './PinIcon';
 export { default as InfoIcon } from './InfoIcon';
+export { default as FinishIcon } from './FinishIcon';

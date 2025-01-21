@@ -1,6 +1,12 @@
 import { AxiosResponse } from 'axios';
 import axios from './axios';
-import { Category, Difficulty, Quiz, QuizFilter } from '@/types';
+import {
+  Category,
+  Difficulty,
+  FilledQuestion,
+  Quiz,
+  QuizFilter,
+} from '@/types';
 
 export const fetchCategories = async (): Promise<AxiosResponse<Category[]>> => {
   return await axios.get('/api/categories');
@@ -21,4 +27,11 @@ export const filterQuizzes = async (
 export const fetchQuiz = async (id: number): Promise<AxiosResponse<Quiz>> => {
   const response = await axios.get(`/api/quizzes/${id}`);
   return response.data;
+};
+
+export const submitQuiz = async (data: {
+  filledQuestions: FilledQuestion[];
+  quiz_id: number;
+}) => {
+  return await axios.post('/api/submit-quiz', data);
 };
