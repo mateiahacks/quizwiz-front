@@ -17,6 +17,10 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
 
   const { categories, setFilters, deleteFilter } = useFilterUrlData();
 
+  const currentCategories = categories
+    ? categories?.split(',').map((e) => Number(e))
+    : [];
+
   if (items.length === 0) {
     return (
       <CategoryCarouselItem
@@ -50,11 +54,10 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
           <CategoryCarouselItem
             key={item.id}
             item={item}
-            isSelected={
-              categories?.length === 1 &&
-              categories.includes(item.id.toString())
+            isSelected={categories?.includes(item.id.toString())}
+            onClick={() =>
+              setFilters({ categories: [...currentCategories, item.id] })
             }
-            onClick={() => setFilters({ categories: [item.id] })}
           />
         ))}
       </Slider>
