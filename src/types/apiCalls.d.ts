@@ -9,6 +9,7 @@ export type User = {
     quiz_id: string;
     user_id: string;
     completion_date: string;
+    completion_time: number;
     points: number;
   };
 };

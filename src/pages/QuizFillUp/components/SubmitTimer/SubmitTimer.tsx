@@ -18,7 +18,7 @@ const SubmitTimer: React.FC<TimerProps> = ({
     expiryTimestamp: moment()
       .add(totalTimeInSeconds * 1000)
       .toDate(),
-    onExpire: handleSubmit,
+    onExpire: () => handleSubmit(totalTimeInSeconds - totalSeconds),
   });
 
   return (
@@ -42,7 +42,7 @@ const SubmitTimer: React.FC<TimerProps> = ({
           variant='purple'
           className='h-12'
           onClick={() => {
-            handleSubmit();
+            handleSubmit(totalTimeInSeconds - totalSeconds);
             pause();
           }}
         >
@@ -56,6 +56,7 @@ const SubmitTimer: React.FC<TimerProps> = ({
         showResultModal={showResultModal}
         toggleShowResultModal={toggleShowResultModal}
         totalTimeInSeconds={totalTimeInSeconds}
+        totalSeconds={totalSeconds}
         minutes={minutes}
         seconds={seconds}
         pause={pause}

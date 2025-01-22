@@ -38,7 +38,7 @@ const QuizCard: React.FC<QuizCardProps & { className?: string }> = ({
         <h1 className='text-2xl font-bold'>{quiz.title}</h1>
         <div className='flex flex-wrap gap-x-8 gap-y-6'>
           <Completion date={completion_user?.pivot?.completion_date} />
-          <TotalTime total_time={quiz.total_time} />
+          <TotalTime total_time={completion_user?.pivot?.completion_time} />
           <TotalUsers total_users={quiz.users.length} />
           <Difficulty difficulty={quiz.difficulty} />
           {completion_user && (

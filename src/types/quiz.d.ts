@@ -31,7 +31,7 @@ export type Result = {
 
 export type TimerProps = {
   totalTimeInSeconds: number;
-  handleSubmit: () => void;
+  handleSubmit: (completion_time: number) => void;
   showResultModal: boolean;
   toggleShowResultModal: () => void;
   filledQuestions: FilledQuestion[];
