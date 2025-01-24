@@ -12,9 +12,19 @@ const MobileSubmitTimer: React.FC<
   TimerProps & {
     minutes: number;
     seconds: number;
+    totalSeconds: number;
     pause: () => void;
   }
-> = ({ quiz, minutes, seconds, filledQuestions, handleSubmit, pause }) => {
+> = ({
+  quiz,
+  minutes,
+  seconds,
+  filledQuestions,
+  handleSubmit,
+  pause,
+  totalTimeInSeconds,
+  totalSeconds,
+}) => {
   return (
     <div className='w-full flex md:hidden gap-3 bg-white fixed top-0 left-0 h-44 border-b border-light-gray shadow-md p-5 z-20'>
       <div className='w-2/3 space-y-3'>
@@ -28,7 +38,7 @@ const MobileSubmitTimer: React.FC<
           className='h-16'
           variant='purple'
           onClick={() => {
-            handleSubmit();
+            handleSubmit(totalTimeInSeconds - totalSeconds);
             pause();
           }}
         >

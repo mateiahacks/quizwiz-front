@@ -32,6 +32,7 @@ export const fetchQuiz = async (id: number): Promise<AxiosResponse<Quiz>> => {
 export const submitQuiz = async (data: {
   filledQuestions: FilledQuestion[];
   quiz_id: number;
+  completion_time: number;
 }) => {
   return await axios.post('/api/submit-quiz', data);
 };

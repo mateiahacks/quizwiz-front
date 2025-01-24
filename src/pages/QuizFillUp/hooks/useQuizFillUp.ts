@@ -16,13 +16,17 @@ export default function useQuizFillUp() {
   const [showResultModal, toggleShowResultModal] = useToggle(false);
 
   const { mutate, data: resultsResponse } = useMutation({
-    mutationFn: () =>
-      submitQuiz({ filledQuestions: filledQuestions, quiz_id: Number(id) }),
+    mutationFn: (completion_time: number) =>
+      submitQuiz({
+        filledQuestions: filledQuestions,
+        quiz_id: Number(id),
+        completion_time,
+      }),
   });
 
-  const handleSubmit = () => {
+  const handleSubmit = (completion_time: number) => {
     toggleShowResultModal();
-    mutate();
+    mutate(completion_time);
   };
 
   const handleAnswerSelect = (question: Question, answerId: number) => {
