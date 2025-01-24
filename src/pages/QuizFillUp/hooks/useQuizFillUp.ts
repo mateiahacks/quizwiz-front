@@ -1,15 +1,13 @@
 import { GET_QUIZ_QUERY_KEY } from '@/config';
-import { AuthContext } from '@/contexts';
 import { useToggle } from '@/hooks';
 import { submitQuiz } from '@/services/quizzes';
 import { FilledQuestion, Question, Quiz } from '@/types';
-import { useContext, useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 import { useParams } from 'react-router-dom';
 
 export default function useQuizFillUp() {
   const queryClient = useQueryClient();
-  const { user } = useContext(AuthContext);
   const { id } = useParams();
 
   const [filledQuestions, setFilledQuestions] = useState<FilledQuestion[]>([]);
@@ -77,7 +75,7 @@ export default function useQuizFillUp() {
 
   return {
     quiz: quiz?.data,
-    canFill: user?.email_verified_at && quiz,
+    canFill: quiz,
     filledQuestions: filledQuestions,
     results: resultsResponse?.data,
     handleAnswerSelect,
