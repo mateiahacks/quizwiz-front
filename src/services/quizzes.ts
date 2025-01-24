@@ -34,5 +34,5 @@ export const submitQuiz = async (data: {
   quiz_id: number;
   completion_time: number;
 }) => {
-  return await axios.post('/api/submit-quiz', data);
+  return await axios.post('/api/quizzes/submit-quiz', data);
 };
