@@ -1,50 +1,68 @@
-# React + TypeScript + Vite
+# QuizWiz 📋
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project frontend side of QuizWiz app, designed to handle quizzes and their related functionalities such as filtering, sorting, and filling up the quizzes.
 
-Currently, two official plugins are available:
+### Table of Contents
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Features](#features)
+- [Prerequisites](#prerequisites-)
+- [Installation](#installation)
+- [Resources](#resources-)
 
-## Expanding the ESLint configuration
+## Features 🚀
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **Quiz Management**
 
-- Configure the top-level `parserOptions` property like this:
+  - Fetch a list of quizzes with filtering and sorting options.
+  - Retrieve details of a specific quiz.
+  - Filter quizzes by categories, difficulty levels, and completion status.
+  - Sort quizzes alphabetically by title, by popularity and creation date.
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- **Authorization**
+  - Implements Sanctum SPA authentication for secure API access.
+  - Supports email verification for new user accounts.
+  - Includes functionality to reset forgotten passwords.
+
+## Prerequisites ✅
+
+- **Node** >= 18.0
+- **NPM** >= 9.0
+
+## Tech Stack 🛠️
+
+- **React** - A JavaScript library for building user interfaces
+- **Typescript** - A strongly typed superset of JavaScript
+- **React Query** - data-fetching library for managing server-state efficiently
+
+## Installation 🛠️
+
+1. Clone the repository:
+
+```bash
+   git clone https://github.com/RedberryInternship/mate-giorbelidze-quizwiz-front.git
+   cd mate-giorbelidze-quizwiz-front
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+2. Install dependencies:
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```bash
+    npm install
 ```
+
+3. Set up the **.env** file: Copy the **.env.example** file and configure your database credentials.:
+
+```bash
+    cp .env.example .env
+```
+
+4.  Start the development server:
+
+```bash
+    npm run dev
+```
+
+## Resources 📚
+
+UI Design:
+
+- Explore the user interface design on [Figma](https://www.figma.com/design/QTWoxa2OYVayZ04WJ0ZZ9k/QuizWiz?node-id=1057-78034&p=f&t=LG9MTd9xNdnC7fhs-0).
