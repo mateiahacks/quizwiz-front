@@ -8,6 +8,7 @@ This project frontend side of QuizWiz app, designed to handle quizzes and their 
 - [Prerequisites](#prerequisites-)
 - [Installation](#installation)
 - [Resources](#resources-)
+- [Production](#production)
 
 ## Features 🚀
 
@@ -66,3 +67,7 @@ This project frontend side of QuizWiz app, designed to handle quizzes and their 
 UI Design:
 
 - Explore the user interface design on [Figma](https://www.figma.com/design/QTWoxa2OYVayZ04WJ0ZZ9k/QuizWiz?node-id=1057-78034&p=f&t=LG9MTd9xNdnC7fhs-0).
+
+## Production
+
+https://quizwiz.mate-giorbelidze.redberryinternship.ge/
