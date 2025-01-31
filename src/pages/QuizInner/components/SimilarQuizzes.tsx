@@ -20,8 +20,11 @@ const SimilarQuizzes: React.FC<{ currentQuiz: Quiz }> = ({ currentQuiz }) => {
     (quiz: Quiz) => quiz.id !== currentQuiz.id,
   ) as Quiz[];
 
+  const showSimilarQuizzesListing =
+    currentQuiz.categories.length !== 0 && quizzesWithoutCurrent.length !== 0;
+
   return (
-    currentQuiz.categories.length !== 0 && (
+    showSimilarQuizzesListing && (
       <div className='space-y-5 h-[50rem] overflow-y-auto md:w-1/3'>
         <p className='block md:hidden text-xs text-regular-gray font-bold mb-5'>
           Similar quizzes
