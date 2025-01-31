@@ -56,6 +56,7 @@ const MobileFilter: React.FC<{ toggleShowFilter: () => void }> = ({
             notCompleted={notCompleted}
             toggleMyQuizzes={toggleMyQuizzes}
             toggleNotCompleted={toggleNotCompleted}
+            isOnMobile={true}
           />
           <DifficultyFilters
             difficulties={difficulties}
