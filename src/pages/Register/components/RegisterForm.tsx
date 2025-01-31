@@ -11,13 +11,18 @@ const RegisterForm = () => {
   const { mutationMethods, formMethods, privacyChecked, togglePrivacyChecked } =
     useRegisterForm();
 
-  const { handleSubmit } = formMethods;
+  const {
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = formMethods;
   const { mutate: registerUser, isLoading } = mutationMethods;
 
   const onSubmit: SubmitHandler<RegisterFormFields> = async (
     data: RegisterFormFields,
   ) => {
     if (!privacyChecked) {
+      setError('privacy', { message: 'Please accept the privacy policy' });
       return;
     }
     registerUser(data);
@@ -74,6 +79,11 @@ const RegisterForm = () => {
         <Button className='mt-3' type='submit'>
           {isLoading ? <Loader /> : 'Sign Up'}
         </Button>
+        {errors['privacy'] && (
+          <p className='text-sm text-danger ml-1 -mt-3'>
+            {errors['privacy'].message}
+          </p>
+        )}
         <p className='hidden text-gray pt-5 md:block'>
           Already have an account?{' '}
           <Link to={'/login'} className='text-purple font-bold'>
