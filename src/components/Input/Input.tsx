@@ -23,7 +23,7 @@ const Input: React.FC<InputProps> = ({
 
   return (
     <div className='relative flex flex-col gap-1'>
-      <label className='text-gray text-sm'>{label}</label>
+      <label className='text-gray text-sm font-normal'>{label}</label>
       <input
         {...props}
         {...register(props.name)}

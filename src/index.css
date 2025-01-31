@@ -6,9 +6,9 @@
 @tailwind utilities;
 
 * {
-  font-family: 'Raleway', serif;
+  font-family: 'Inter', serif;
   font-optical-sizing: auto;
-  font-weight: 500;
+  font-weight: 400;
   font-style: normal;
 }
 

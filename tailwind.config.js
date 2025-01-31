@@ -5,6 +5,7 @@ export default {
     extend: {
       fontFamily: {
         inter: ['Inter', 'sans-serif'],
+        raleway: ['Raleway', 'sans-serif'],
       },
       colors: {
         gray: '#344054',

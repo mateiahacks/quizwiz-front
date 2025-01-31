@@ -21,7 +21,7 @@ const LoginForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         className='md:w-1/2 flex flex-col gap-8 my-auto mx-auto md:mx-32'
       >
-        <h1 className='text-4xl font-extrabold m-auto md:m-0'>
+        <h1 className='text-4xl font-extrabold m-auto md:m-0 font-raleway'>
           Hi, Welcome! 👋
         </h1>
         <p className='block text-gray pt-5 md:hidden m-auto'>
