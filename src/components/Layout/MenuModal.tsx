@@ -43,9 +43,9 @@ const Content = ({ toggleIsOpen }: { toggleIsOpen: () => void }) => {
               alt='avatar'
               className='w-14 h-14 object-cover object-center rounded-full cursor-pointer'
             />
-            <div>
+            <div className='w-2/3'>
               <p className='font-bold text-md'>{user.name}</p>
-              <p className='text-gray text-sm'>{user.email}</p>
+              <p className='text-gray text-sm break-words'>{user.email}</p>
             </div>
           </div>
           <Button size='sm' variant='light' onClick={logout}>
