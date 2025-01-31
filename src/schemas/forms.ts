@@ -5,7 +5,7 @@ export const RegisterValidation = z
   .object({
     name: z
       .string()
-      .min(8, { message: AUTH_ERROR_MESSAGES.MIN_SYMBOLS('Name') }),
+      .min(3, { message: `Name must be at least 3 characters long` }),
     email: z.string().email({ message: AUTH_ERROR_MESSAGES.EMAIL }),
     password: z
       .string()
