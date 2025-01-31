@@ -31,7 +31,7 @@ const MobileFilter: React.FC<{ toggleShowFilter: () => void }> = ({
   } = useFilterTempData({ toggleShowFilter });
 
   return (
-    <div className='block sm:hidden absolute -top-20 left-0 w-full h-auto bg-white z-30'>
+    <div className='block sm:hidden fixed top-0 left-0 w-full h-full bg-white z-30'>
       <div className='flex items-center justify-between px-5 w-full font-bold border-b border-light-gray py-5'>
         <p
           className='text-regular-gray text-xs font-bold'
@@ -75,7 +75,7 @@ const MobileFilter: React.FC<{ toggleShowFilter: () => void }> = ({
           <Sorts selected={selectedSort} setSelected={setSelectedSort} />
         </div>
       )}
-      <div className='bg-white flex items-center gap-4 mt-10 px-7 mb-52'>
+      <div className='bg-white flex items-center gap-4 mt-10 px-7 mb-10'>
         <Button
           onClick={() => {
             handleConfirm();
