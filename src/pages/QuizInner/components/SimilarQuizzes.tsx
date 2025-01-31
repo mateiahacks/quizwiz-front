@@ -21,7 +21,7 @@ const SimilarQuizzes: React.FC<{ currentQuiz: Quiz }> = ({ currentQuiz }) => {
   ) as Quiz[];
 
   const showSimilarQuizzesListing =
-    currentQuiz.categories.length !== 0 && quizzesWithoutCurrent.length !== 0;
+    currentQuiz.categories.length !== 0 && quizzesWithoutCurrent?.length !== 0;
 
   return (
     showSimilarQuizzesListing && (

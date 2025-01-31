@@ -1,4 +1,4 @@
-import { Button, FinishIcon } from '@/components';
+import { Button, FinishIcon, XIcon } from '@/components';
 import { Quiz, Result } from '@/types';
 import { ModalProps } from '@/types/components';
 import Modal from 'react-modal';
@@ -7,11 +7,13 @@ import ResultRow from './ResultRow';
 
 const ResultModal: React.FC<
   ModalProps & { quiz: Quiz; time: number; results: Result }
-> = ({ isOpen, quiz, time, results }) => {
+> = ({ isOpen, quiz, time, results, toggleIsOpen }) => {
   return (
     <Modal
       isOpen={isOpen}
       overlayClassName='modal-overlay'
+      onAfterOpen={() => (document.body.style.overflow = 'hidden')}
+      onAfterClose={() => (document.body.style.overflow = 'auto')}
       ariaHideApp={false}
       className={
         'p-7 pt-12 w-96 flex bg-white absolute-center flex-col items-center rounded-lg gap-y-3'
@@ -47,6 +49,11 @@ const ResultModal: React.FC<
           Back to home
         </Button>
       </Link>
+
+      <XIcon
+        className='absolute right-4 top-4 w-3 h-3 cursor-pointer'
+        onClick={toggleIsOpen}
+      />
     </Modal>
   );
 };
