@@ -12,7 +12,6 @@ const LoginForm = () => {
   const { mutate: login, isLoading } = mutationMethods;
 
   const onSubmit = (data: LoginFormFields) => {
-    console.log(data);
     login({ ...data, remember });
   };
 

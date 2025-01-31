@@ -25,7 +25,6 @@ export default function useRegisterForm() {
   const mutationMethods = useMutation({
     mutationFn: (data: RegisterFormFields) => register(data),
     onSuccess: (res) => {
-      console.log(res);
       reset();
       toastSuccess(
         'Sent Successfully!',
