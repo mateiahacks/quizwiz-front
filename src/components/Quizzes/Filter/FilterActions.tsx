@@ -13,7 +13,7 @@ const FilterActions: React.FC<FilterActionProps> = ({
   return (
     <div className='w-full flex items-center gap-3'>
       <FilterButton
-        className='bg-black text-white w-36'
+        className='bg-black text-white max-w-24 min-w-24'
         onClick={handleConfirm}
       />
       <FilterSearch placeholder='Search' onChange={handleSearchChange} />
