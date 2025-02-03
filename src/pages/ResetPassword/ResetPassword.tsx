@@ -1,6 +1,6 @@
 import { DefaultLayout, MobileFormLayout } from '@/components';
 import { useNavigate } from 'react-router-dom';
-import { ResetPasswordForm } from './components';
+import { ResetPasswordForm } from '@/components';
 
 function ResetPassword() {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom';
-import { useQuizFillUp } from './hooks';
-import { Question, QuizFillUpHeading, SubmitTimer } from './components';
+import { useQuizFillUp } from '@/hooks';
+import { Question, QuizFillUpHeading, SubmitTimer } from '@/components';
 
 const QuizFillUpPage = () => {
   const {

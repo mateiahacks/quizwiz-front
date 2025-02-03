@@ -1,5 +1,5 @@
 import { DefaultLayout, MobileFormLayout } from '@/components';
-import { LoginForm } from './components';
+import { LoginForm } from '@/components';
 import { useNavigate } from 'react-router-dom';
 
 function LoginPage() {

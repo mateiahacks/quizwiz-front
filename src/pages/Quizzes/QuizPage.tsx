@@ -1,7 +1,7 @@
 import { Button, LoadMoreArrow } from '@/components';
-import { CategoryCarousel, Filter, FilterButton, QuizList } from './components';
-import { useQuizPage } from './hooks';
-import MobileFilter from './components/Filter/MobileFilter';
+import { CategoryCarousel, Filter, FilterButton, QuizList } from '@/components';
+import { useQuizPage } from '@/hooks';
+import { MobileFilter } from '@/components';
 
 const QuizPage = () => {
   const {

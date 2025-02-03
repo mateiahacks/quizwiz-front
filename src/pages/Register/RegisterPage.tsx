@@ -1,5 +1,5 @@
 import { DefaultLayout, MobileFormLayout } from '@/components';
-import { RegisterForm } from './components';
+import { RegisterForm } from '@/components';
 import { useNavigate } from 'react-router-dom';
 
 const RegisterPage = () => {
