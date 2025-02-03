@@ -20,7 +20,12 @@ export default function useRegisterForm() {
     reValidateMode: 'onChange',
   });
 
-  const { setError, reset } = formMethods;
+  const {
+    setError,
+    reset,
+    handleSubmit,
+    formState: { errors },
+  } = formMethods;
 
   const mutationMethods = useMutation({
     mutationFn: (data: RegisterFormFields) => register(data),
@@ -46,7 +51,11 @@ export default function useRegisterForm() {
   return {
     privacyChecked,
     togglePrivacyChecked,
+    registerUser: mutationMethods.mutate,
+    isLoading: mutationMethods.isLoading,
     formMethods,
-    mutationMethods,
+    handleSubmit,
+    privacyError: errors['privacy'],
+    setError,
   };
 }

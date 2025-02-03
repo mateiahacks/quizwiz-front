@@ -8,15 +8,16 @@ import { RegisterFormFields } from '@/types';
 import { Loader } from '@/components';
 
 const RegisterForm = () => {
-  const { mutationMethods, formMethods, privacyChecked, togglePrivacyChecked } =
-    useRegisterForm();
-
   const {
+    registerUser,
+    isLoading,
+    formMethods,
     handleSubmit,
     setError,
-    formState: { errors },
-  } = formMethods;
-  const { mutate: registerUser, isLoading } = mutationMethods;
+    privacyChecked,
+    togglePrivacyChecked,
+    privacyError,
+  } = useRegisterForm();
 
   const onSubmit: SubmitHandler<RegisterFormFields> = async (
     data: RegisterFormFields,
@@ -79,9 +80,9 @@ const RegisterForm = () => {
         <Button className='mt-3' type='submit'>
           {isLoading ? <Loader /> : 'Sign Up'}
         </Button>
-        {errors['privacy'] && (
+        {privacyError && (
           <p className='text-sm text-danger ml-1 -mt-3'>
-            {errors['privacy'].message}
+            {privacyError?.message}
           </p>
         )}
         <p className='hidden text-gray pt-5 md:block'>
