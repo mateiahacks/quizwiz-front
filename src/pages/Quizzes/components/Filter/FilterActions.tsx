@@ -7,6 +7,7 @@ const FilterActions: React.FC<FilterActionProps> = ({
   handleConfirm,
   toggleShowFilter,
   handleSearchChange,
+  isFilterable,
   reset,
 }) => {
   return (
@@ -16,26 +17,28 @@ const FilterActions: React.FC<FilterActionProps> = ({
         onClick={handleConfirm}
       />
       <FilterSearch placeholder='Search' onChange={handleSearchChange} />
-      <div className='flex items-center gap-5 w-72'>
-        <Button
-          variant='purple'
-          size='sm'
-          className='w-24 h-9 rounded-lg'
-          onClick={() => {
-            handleConfirm();
-            toggleShowFilter();
-          }}
-        >
-          Confirm
-        </Button>
-        <div className='h-4 border-r border-medium-gray'></div>
-        <p
-          className='text-gray text-xs cursor-pointer font-[Inter] text-nowrap'
-          onClick={reset}
-        >
-          Reset all filters
-        </p>
-      </div>
+      {isFilterable && (
+        <div className='flex items-center gap-5 w-72'>
+          <Button
+            variant='purple'
+            size='sm'
+            className='w-24 h-9 rounded-lg'
+            onClick={() => {
+              handleConfirm();
+              toggleShowFilter();
+            }}
+          >
+            Confirm
+          </Button>
+          <div className='h-4 border-r border-medium-gray'></div>
+          <p
+            className='text-gray text-xs cursor-pointer font-[Inter] text-nowrap'
+            onClick={reset}
+          >
+            Reset all filters
+          </p>
+        </div>
+      )}
       <XIcon className='w-5 cursor-pointer ml-1' onClick={toggleShowFilter} />
     </div>
   );

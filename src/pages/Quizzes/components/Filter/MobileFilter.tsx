@@ -28,6 +28,7 @@ const MobileFilter: React.FC<{ toggleShowFilter: () => void }> = ({
     setMobileTab,
     difficulties,
     categories,
+    isFilterable,
   } = useFilterTempData({ toggleShowFilter });
 
   return (
@@ -75,24 +76,26 @@ const MobileFilter: React.FC<{ toggleShowFilter: () => void }> = ({
           <Sorts selected={selectedSort} setSelected={setSelectedSort} />
         </div>
       )}
-      <div className='bg-white flex items-center gap-4 mt-10 px-7 mb-10'>
-        <Button
-          onClick={() => {
-            handleConfirm();
-            toggleShowFilter();
-          }}
-          variant='purple'
-          className='h-14 w-64'
-        >
-          Confirm
-        </Button>
-        <Button
-          onClick={toggleShowFilter}
-          className='w-44 h-14 border border-medium-gray bg-white text-regular-gray'
-        >
-          Cancel
-        </Button>
-      </div>
+      {isFilterable && (
+        <div className='bg-white flex items-center gap-4 mt-10 px-7 mb-10'>
+          <Button
+            onClick={() => {
+              handleConfirm();
+              toggleShowFilter();
+            }}
+            variant='purple'
+            className='h-14 w-64'
+          >
+            Confirm
+          </Button>
+          <Button
+            onClick={toggleShowFilter}
+            className='w-44 h-14 border border-medium-gray bg-white text-regular-gray'
+          >
+            Cancel
+          </Button>
+        </div>
+      )}
     </div>
   );
 };

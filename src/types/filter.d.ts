@@ -60,4 +60,5 @@ export type FilterActionProps = {
   reset: () => void;
   toggleShowFilter: () => void;
   handleSearchChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  isFilterable: boolean;
 };

@@ -25,6 +25,7 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
     difficulties,
     categories,
     filterRef,
+    isFilterable,
   } = useFilterTempData({ toggleShowFilter });
 
   return (
@@ -37,6 +38,7 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
         toggleShowFilter={toggleShowFilter}
         reset={handleReset}
         handleSearchChange={handleFilterSearchChange}
+        isFilterable={isFilterable}
       />
       <div className='flex gap-3'>
         <div className='p-5 border border-light-gray rounded-lg w-[30rem] space-y-4'>

@@ -1,4 +1,4 @@
-import { useClickAway, useToggle } from '@/hooks';
+import { useClickAway } from '@/hooks';
 import { useFilterUrlData } from '.';
 import { useQuery } from 'react-query';
 import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
@@ -21,10 +21,10 @@ export default function useFilterTempData({
     resetFilter: resetSearchURL,
   } = useFilterUrlData();
 
-  const [myQuizzes, toggleMyQuizzes] = useToggle(
+  const [myQuizzes, setMyQuizzes] = useState<boolean>(
     storedMyQuizzes ? storedMyQuizzes : false,
   );
-  const [notCompleted, toggleNotCompleted] = useToggle(
+  const [notCompleted, setNotCompleted] = useState<boolean>(
     storedNotCompleted ? storedNotCompleted : false,
   );
   const [selectedLevels, setSelectedLevels] = useState<number[]>(
@@ -44,6 +44,14 @@ export default function useFilterTempData({
   const [levels, setLevels] = useState<Difficulty[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
+  const isFilterable = [
+    myQuizzes,
+    notCompleted,
+    selectedLevels.length > 0,
+    selectedCategories.length > 0,
+    selectedSort !== null && selectedSort !== undefined,
+  ].includes(true);
+
   const filterRef = useRef(null);
   useClickAway(filterRef, toggleShowFilter);
 
@@ -62,6 +70,24 @@ export default function useFilterTempData({
       setCategories(res.data);
     },
   });
+
+  const handleToggleMyQuizzes = () => {
+    setMyQuizzes((prevState) => {
+      if (!prevState) {
+        setNotCompleted(false);
+      }
+      return true;
+    });
+  };
+
+  const handleToggleNotCompleted = () => {
+    setNotCompleted((prevState) => {
+      if (!prevState) {
+        setMyQuizzes(false);
+      }
+      return true;
+    });
+  };
 
   const handleLevelSelect = (level: Difficulty) => {
     setSelectedLevels((prevState) => {
@@ -83,10 +109,10 @@ export default function useFilterTempData({
 
   const handleReset = () => {
     if (myQuizzes) {
-      toggleMyQuizzes();
+      setMyQuizzes(false);
     }
     if (notCompleted) {
-      toggleNotCompleted();
+      setNotCompleted(false);
     }
     setSelectedLevels([]);
     setSelectedCategories([]);
@@ -125,9 +151,9 @@ export default function useFilterTempData({
 
   return {
     myQuizzes,
-    toggleMyQuizzes,
+    toggleMyQuizzes: handleToggleMyQuizzes,
+    toggleNotCompleted: handleToggleNotCompleted,
     notCompleted,
-    toggleNotCompleted,
     handleConfirm,
     selectedLevels,
     handleLevelSelect,
@@ -142,5 +168,6 @@ export default function useFilterTempData({
     difficulties: levels,
     categories: categories,
     filterRef,
+    isFilterable,
   };
 }
