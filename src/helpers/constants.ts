@@ -6,7 +6,7 @@ export const AUTH_PAGE_COVERS: { [key: string]: string } = {
 };
 
 export const AUTH_ERROR_MESSAGES = {
-  MIN_SYMBOLS: (name: string) => `${name} must be at least 3 characters long`,
+  MIN_SYMBOLS: (name: string) => `${name} must be at least 8 characters long`,
   EMAIL: 'Email must be in correct format',
   PASSWORD_CONFIRM: "Passwords don't match",
 };

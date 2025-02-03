@@ -2,7 +2,7 @@ import { AuthContext } from '@/contexts';
 import { useContext, useRef } from 'react';
 import useToggle from './useToggle';
 import { useLocation } from 'react-router-dom';
-import { useFilterUrlData } from '@/pages/Quizzes/hooks';
+import { useFilterUrlData } from '@/hooks';
 
 export default function useHeaderState() {
   const [showMenu, toggleShowMenu] = useToggle(false);

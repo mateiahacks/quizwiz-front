@@ -17,8 +17,6 @@ instance.interceptors.response.use(
     if (error.status === 404) {
       window.location.href = '/404';
     }
-    const { response } = error;
-    console.log(response);
     throw error;
   },
 );

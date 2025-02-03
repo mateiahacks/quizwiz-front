@@ -60,4 +60,14 @@ export type FilterActionProps = {
   reset: () => void;
   toggleShowFilter: () => void;
   handleSearchChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  isFilterable: boolean;
+};
+
+export type FilterArgument = {
+  categories?: number[];
+  levels?: number[];
+  title?: string;
+  my_quizzes?: boolean;
+  not_completed?: boolean;
+  sort?: SortType;
 };

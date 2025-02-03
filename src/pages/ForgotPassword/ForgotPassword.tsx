@@ -1,5 +1,5 @@
 import { DefaultLayout, MobileFormLayout } from '@/components';
-import { ForgotPasswordForm } from './components';
+import { ForgotPasswordForm } from '@/components';
 import { useNavigate } from 'react-router-dom';
 
 function ForgotPassword() {
