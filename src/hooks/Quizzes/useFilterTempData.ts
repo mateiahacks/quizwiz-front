@@ -3,9 +3,10 @@ import { useFilterUrlData } from '.';
 import { useQuery } from 'react-query';
 import { GET_CATEGOIRES_QUERY_KEY, GET_DIFFICULTIES_QUERY_KEY } from '@/config';
 import { fetchCategories, fetchDifficulties } from '@/services/quizzes';
-import { ChangeEvent, useRef, useState } from 'react';
+import { ChangeEvent, useContext, useRef, useState } from 'react';
 import { Category, Difficulty, MobileTab } from '@/types';
 import { SortType } from '@/types';
+import { AuthContext } from '@/contexts';
 
 export default function useFilterTempData({
   toggleShowFilter,
@@ -38,6 +39,8 @@ export default function useFilterTempData({
   );
 
   const [mobileTab, setMobileTab] = useState<MobileTab>('filter');
+
+  const { user } = useContext(AuthContext);
 
   const { setFilters } = useFilterUrlData();
 
@@ -169,5 +172,6 @@ export default function useFilterTempData({
     categories: categories,
     filterRef,
     isFilterable,
+    user,
   };
 }
