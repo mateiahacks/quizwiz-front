@@ -25,7 +25,7 @@ const SimilarQuizzes: React.FC<{ currentQuiz: Quiz }> = ({ currentQuiz }) => {
 
   return (
     showSimilarQuizzesListing && (
-      <div className='space-y-5 h-[50rem] overflow-y-auto md:w-1/3'>
+      <div className='h-auto md:h-[50rem] overflow-y-auto md:w-1/3 flex flex-col gap-8 mb-10'>
         <p className='block md:hidden text-xs text-regular-gray font-bold mb-5'>
           Similar quizzes
         </p>
