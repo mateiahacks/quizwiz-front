@@ -20,6 +20,14 @@ export default function useQuizPage() {
     sort: sort ?? undefined,
   };
 
+  const filterCount = [
+    ...(categories?.split(',') ?? []),
+    ...(levels?.split(',') ?? []),
+    myQuizzes,
+    notCompleted,
+    sort,
+  ].filter((e) => e).length;
+
   const { data: categoriesResponse } = useQuery({
     queryKey: [GET_CATEGOIRES_QUERY_KEY],
     queryFn: () => fetchCategories(),
@@ -47,5 +55,6 @@ export default function useQuizPage() {
     toggleShowFilter,
     showMobileFilter,
     toggleShowMobileFilter,
+    filterCount,
   };
 }

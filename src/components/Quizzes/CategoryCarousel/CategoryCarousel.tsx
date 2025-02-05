@@ -56,7 +56,11 @@ const CategoryCarousel: React.FC<CarouselProps> = ({ items }) => {
             item={item}
             isSelected={categories?.includes(item.id.toString())}
             onClick={() =>
-              setFilters({ categories: [...currentCategories, item.id] })
+              setFilters({
+                categories: currentCategories.includes(item.id)
+                  ? currentCategories.filter((e) => e !== item.id)
+                  : [...currentCategories, item.id],
+              })
             }
           />
         ))}

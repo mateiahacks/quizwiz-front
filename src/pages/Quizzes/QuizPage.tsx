@@ -13,6 +13,7 @@ const QuizPage = () => {
     showFilter,
     toggleShowMobileFilter,
     showMobileFilter,
+    filterCount,
   } = useQuizPage();
 
   return (
@@ -23,11 +24,16 @@ const QuizPage = () => {
           <MobileFilter toggleShowFilter={toggleShowMobileFilter} />
         )}
         <CategoryCarousel items={categories} />
-        <div className='hidden sm:block'>
-          <FilterButton onClick={toggleShowFilter} />
+        <div className='relative hidden sm:block'>
+          {filterCount > 0 && <div className='filter-count'>{filterCount}</div>}
+          <FilterButton onClick={toggleShowFilter} filterCount={filterCount} />
         </div>
-        <div className='block sm:hidden'>
-          <FilterButton onClick={toggleShowMobileFilter} />
+        <div className='relative w-fit block sm:hidden'>
+          {filterCount > 0 && <div className='filter-count'>{filterCount}</div>}
+          <FilterButton
+            onClick={toggleShowMobileFilter}
+            filterCount={filterCount}
+          />
         </div>
       </div>
       <QuizList pages={quizPages} />

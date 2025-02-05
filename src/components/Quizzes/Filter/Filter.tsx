@@ -26,11 +26,12 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
     categories,
     filterRef,
     isFilterable,
+    user,
   } = useFilterTempData({ toggleShowFilter });
 
   return (
     <div
-      className='hidden md:block p-5 bg-white absolute right-20 top-20 rounded-xl border space-y-3 min-w-96 shadow-md'
+      className='hidden md:block p-5 bg-white absolute right-20 top-20 rounded-xl border space-y-3 min-w-96 shadow-md z-50'
       ref={filterRef}
     >
       <FilterActions
@@ -41,16 +42,18 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
         isFilterable={isFilterable}
       />
       <div className='flex gap-3'>
-        <div className='p-5 border border-light-gray rounded-lg w-[30rem] space-y-4'>
+        <div className='p-5 border border-light-gray rounded-lg w-[37rem] space-y-4'>
           <h1 className='text-xs font-bold text-purple mb-3 font-[Inter]'>
             Filter by
           </h1>
-          <CompletionFilters
-            myQuizzes={myQuizzes}
-            notCompleted={notCompleted}
-            toggleMyQuizzes={toggleMyQuizzes}
-            toggleNotCompleted={toggleNotCompleted}
-          />
+          {user && (
+            <CompletionFilters
+              myQuizzes={myQuizzes}
+              notCompleted={notCompleted}
+              toggleMyQuizzes={toggleMyQuizzes}
+              toggleNotCompleted={toggleNotCompleted}
+            />
+          )}
           <DifficultyFilters
             difficulties={difficulties}
             handleSelect={handleLevelSelect}
@@ -62,7 +65,7 @@ const Filter: React.FC<{ toggleShowFilter: () => void }> = ({
             handleSelect={handleCategorySelect}
           />
         </div>
-        <div className='p-5 border border-light-gray rounded-lg w-[30rem] space-y-4'>
+        <div className='p-5 border border-light-gray rounded-lg w-[23rem] space-y-4'>
           <h1 className='text-xs font-bold text-purple mb-5'>Sort by</h1>
           <Sorts selected={selectedSort} setSelected={setSelectedSort} />
         </div>
