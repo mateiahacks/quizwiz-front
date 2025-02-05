@@ -4,11 +4,12 @@ import { submitQuiz } from '@/services/quizzes';
 import { FilledQuestion, Question, Quiz } from '@/types';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export default function useQuizFillUp() {
   const queryClient = useQueryClient();
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [filledQuestions, setFilledQuestions] = useState<FilledQuestion[]>([]);
   const [showResultModal, toggleShowResultModal] = useToggle(false);
@@ -81,7 +82,10 @@ export default function useQuizFillUp() {
     handleAnswerSelect,
     isAnswerSelected,
     showResultModal,
-    toggleShowResultModal,
+    toggleShowResultModal: () => {
+      toggleShowResultModal();
+      navigate(`/quiz/${id}`);
+    },
     handleSubmit,
   };
 }
